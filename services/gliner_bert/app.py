@@ -67,7 +67,10 @@ def _load_bert_pipeline():
 def _load_gliner(path: str):
     from gliner import GLiNER
 
-    return GLiNER.from_pretrained(path)
+    model = GLiNER.from_pretrained(path)
+    if cuda_available():
+        model = model.to("cuda")
+    return model
 
 
 def _load_models() -> None:

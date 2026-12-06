@@ -241,3 +241,6 @@ Desktop.ini
 # Docs
 docs/*
 !docs/*.md
+
+# Qdrant snapshots (large binary backups)
+*.snapshot

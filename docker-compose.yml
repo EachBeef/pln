@@ -56,6 +56,7 @@ services:
     volumes:
       - ./volumes/huggingface:/models
       - ./volumes/gliner-checkpoints:/models/checkpoints
+      - ./services/gliner_bert/app.py:/app/app.py
     mem_limit: 4g
     healthcheck:
       test:
@@ -91,6 +92,7 @@ services:
     volumes:
       - ./volumes/huggingface:/models
       - ./volumes/gliner-checkpoints:/models/checkpoints
+      - ./services/gliner_bert/app.py:/app/app.py
     mem_limit: 8g
     deploy:
       resources:

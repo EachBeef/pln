@@ -1,0 +1,507 @@
+[
+  {
+    "id": "Tp6hVlPa9sJyvSdi",
+    "name": "agent-proxy",
+    "active": true,
+    "nodes": [
+      {
+        "parameters": {
+          "httpMethod": "POST",
+          "path": "agent-proxy",
+          "responseMode": "responseNode",
+          "options": {}
+        },
+        "id": "11111111-1111-4111-8111-000000000001",
+        "name": "Webhook",
+        "type": "n8n-nodes-base.webhook",
+        "typeVersion": 2.1,
+        "position": [0, 300],
+        "webhookId": "9d4e7152-1617-4029-9c2a-b7f070cca981"
+      },
+      {
+        "parameters": {
+          "jsCode": "const raw = $input.first().json;\nconst body = (raw && raw.body && typeof raw.body === 'object') ? raw.body : raw;\nconst question = String(body.question || '').trim();\nconst session_id = String(body.session_id || 'default').trim() || 'default';\nconst models = (body.models && typeof body.models === 'object') ? body.models : {};\nconst openai_enabled = Boolean(models.openai && (models.openai === true || models.openai.enabled));\nconst gemini_enabled = Boolean(models.gemini && (models.gemini === true || models.gemini.enabled));\n\nconst cols = new Set();\nfor (const m of Object.values(models)) {\n  if (m && Array.isArray(m.collections)) {\n    for (const c of m.collections) {\n      if (typeof c === 'string' && c.trim()) cols.add(c.trim());\n    }\n  }\n}\nconst collection_names = cols.size > 0 ? Array.from(cols) : ['strategies telemarketing openai'];\n\nreturn [{\n  json: {\n    question,\n    session_id,\n    openai_enabled,\n    gemini_enabled,\n    collection_names\n  }\n}];\n"
+        },
+        "id": "11111111-1111-4111-8111-000000000002",
+        "name": "Preparar Consulta",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [240, 300]
+      },
+      {
+        "parameters": {
+          "method": "POST",
+          "url": "http://rag-demo-app:5000/api/search",
+          "sendBody": true,
+          "specifyBody": "json",
+          "jsonBody": "={{ JSON.stringify({ query: $json.question, collection_names: $json.collection_names, mode: 'hybrid', top_k: 12, similarity_threshold: 0.0 }) }}",
+          "options": {
+            "timeout": 30000
+          }
+        },
+        "id": "11111111-1111-4111-8111-000000000003",
+        "name": "Busca Hibrida",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [480, 300],
+        "onError": "continueRegularOutput"
+      },
+      {
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "loose"
+            },
+            "conditions": [
+              {
+                "id": "cond-has-sources",
+                "leftValue": "={{ Array.isArray($json.sources) && $json.sources.length > 0 }}",
+                "rightValue": "",
+                "operator": {
+                  "type": "boolean",
+                  "operation": "true",
+                  "singleValue": true
+                }
+              }
+            ],
+            "combinator": "and"
+          },
+          "options": {}
+        },
+        "id": "11111111-1111-4111-8111-000000000004",
+        "name": "Tem Resultados?",
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2,
+        "position": [720, 300]
+      },
+      {
+        "parameters": {
+          "method": "POST",
+          "url": "http://rag-demo-app:5000/api/search",
+          "sendBody": true,
+          "specifyBody": "json",
+          "jsonBody": "={{ JSON.stringify({ query: $('Preparar Consulta').first().json.question, collection_names: $('Preparar Consulta').first().json.collection_names, mode: 'lexical', top_k: 12, similarity_threshold: 0.0 }) }}",
+          "options": {
+            "timeout": 30000
+          }
+        },
+        "id": "11111111-1111-4111-8111-000000000005",
+        "name": "Busca Lexica Fallback",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [960, 440],
+        "onError": "continueRegularOutput"
+      },
+      {
+        "parameters": {
+          "jsCode": "const prep = $('Preparar Consulta').first().json;\nconst res = $input.first().json || {};\nconst rawSources = Array.isArray(res.sources) ? res.sources : [];\nconst search_mode = String(res.mode || 'hybrid');\n\nconst seen = new Set();\nconst uniqueRaw = [];\nfor (const s of rawSources) {\n  const arquivo = s.file_name || s.file_name_safe || 'desconhecido';\n  const chunkIdx = s.chunk_index ?? 0;\n  const key = `${arquivo}::${chunkIdx}`;\n  if (!seen.has(key)) {\n    seen.add(key);\n    uniqueRaw.push(s);\n    if (uniqueRaw.length >= 8) break;\n  }\n}\n\nconst sources = uniqueRaw.map((s, idx) => ({\n  ref: idx + 1,\n  chunk_id: s.chunk_id || String(s.id || ''),\n  arquivo: s.file_name || s.file_name_safe || 'desconhecido',\n  chunk_index: s.chunk_index ?? 0,\n  collection: s.knowledge_source || 'strategies telemarketing openai'\n}));\n\nconst context_text = uniqueRaw.length === 0\n  ? 'NENHUM TRECHO RECUPERADO NAS COLEÇÕES CONSULTADAS.'\n  : uniqueRaw.map((s, idx) => {\n      const arquivo = s.file_name || s.file_name_safe || 'desconhecido';\n      const collection = s.knowledge_source || 'strategies telemarketing openai';\n      const chunkIdx = s.chunk_index ?? 0;\n      const content = String(s.content || '').trim().slice(0, 1500);\n      return `[${idx + 1}] Arquivo: ${arquivo} | Coleção: ${collection} | Trecho: ${chunkIdx}\\n${content}`;\n    }).join('\\n\\n---\\n\\n');\n\nreturn [{\n  json: {\n    question: prep.question,\n    session_id: prep.session_id,\n    openai_enabled: prep.openai_enabled,\n    gemini_enabled: prep.gemini_enabled,\n    search_mode,\n    sources,\n    context_text\n  }\n}];\n"
+        },
+        "id": "11111111-1111-4111-8111-000000000006",
+        "name": "Formatar Contexto e Fontes",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [1200, 300]
+      },
+      {
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "loose"
+            },
+            "conditions": [
+              {
+                "id": "cond-openai-enabled",
+                "leftValue": "={{ $json.openai_enabled }}",
+                "rightValue": "",
+                "operator": {
+                  "type": "boolean",
+                  "operation": "true",
+                  "singleValue": true
+                }
+              }
+            ],
+            "combinator": "and"
+          },
+          "options": {}
+        },
+        "id": "11111111-1111-4111-8111-000000000007",
+        "name": "OpenAI Ativo?",
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2,
+        "position": [1460, 120]
+      },
+      {
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "loose"
+            },
+            "conditions": [
+              {
+                "id": "cond-gemini-enabled",
+                "leftValue": "={{ $json.gemini_enabled }}",
+                "rightValue": "",
+                "operator": {
+                  "type": "boolean",
+                  "operation": "true",
+                  "singleValue": true
+                }
+              }
+            ],
+            "combinator": "and"
+          },
+          "options": {}
+        },
+        "id": "11111111-1111-4111-8111-000000000008",
+        "name": "Gemini Ativo?",
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2,
+        "position": [1460, 500]
+      },
+      {
+        "parameters": {
+          "promptType": "define",
+          "text": "=Pergunta do usuário:\n{{ $json.question }}\n\nTrechos recuperados da base ({{ $json.search_mode }}):\n{{ $json.context_text }}",
+          "options": {
+            "systemMessage": "Você é um assistente de pesquisa especializado em literatura sobre estratégias de telemarketing, atendimento em call centers, condições de trabalho de teleoperadores, regulação/defesa do consumidor e tecnologias como robocalls.\n\nRegras obrigatórias:\n1. Baseie sua resposta SOMENTE nos trechos recuperados fornecidos na mensagem. NÃO utilize conhecimento externo ou definições de livros/leis que não estejam explicitamente nos trechos.\n2. Se os trechos recuperados não contiverem informação suficiente para responder à pergunta — ou se a pergunta estiver fora do domínio de telemarketing/call center — diga claramente que não encontrou a informação nas coleções consultadas e NÃO invente uma resposta.\n3. Seja objetivo: responda em português em 1 a 3 parágrafos ou uma lista curta.\n4. Cite os trechos usados inline como [1], [2] e finalize com a seção **Fontes**, listando apenas os documentos realmente usados (arquivo e coleção, sem repetir o mesmo arquivo várias vezes).\n5. Quando NÃO encontrar a informação nos trechos recuperados ou quando a pergunta estiver fora do domínio, responda apenas informando que não encontrou a informação nas coleções consultadas e NÃO inclua a seção **Fontes**."
+          }
+        },
+        "id": "11111111-1111-4111-8111-000000000009",
+        "name": "Agente OpenAI",
+        "type": "@n8n/n8n-nodes-langchain.agent",
+        "typeVersion": 2.2,
+        "position": [1740, 20],
+        "onError": "continueRegularOutput"
+      },
+      {
+        "parameters": {
+          "model": {
+            "__rl": true,
+            "value": "gpt-4o-mini",
+            "mode": "list",
+            "cachedResultName": "gpt-4o-mini"
+          },
+          "options": {
+            "temperature": 0.2
+          }
+        },
+        "id": "11111111-1111-4111-8111-000000000010",
+        "name": "OpenAI Chat Model",
+        "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+        "typeVersion": 1.2,
+        "position": [1680, -180],
+        "credentials": {
+          "openAiApi": {
+            "id": "gYDq7kbbyI6G306B",
+            "name": "OpenAI account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "sessionIdType": "customKey",
+          "sessionKey": "={{ $('Preparar Consulta').first().json.session_id }}_openai",
+          "contextWindowLength": 10
+        },
+        "id": "11111111-1111-4111-8111-000000000011",
+        "name": "Postgres Memory OpenAI",
+        "type": "@n8n/n8n-nodes-langchain.memoryPostgresChat",
+        "typeVersion": 1.3,
+        "position": [1860, -180],
+        "credentials": {
+          "postgres": {
+            "id": "537eE6ucuCUPeQcy",
+            "name": "Postgres account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "jsCode": "const item = $input.first().json || {};\nconst text = item.error\n  ? ('⚠️ Erro no modelo OpenAI: ' + (item.error.message || JSON.stringify(item.error)) + ' (verifique se a OPENAI_API_KEY na credencial \"OpenAI account\" está válida).')\n  : String(item.output ?? item.text ?? '');\nreturn [{ json: { model: 'openai', skipped: false, text } }];\n"
+        },
+        "id": "11111111-1111-4111-8111-000000000012",
+        "name": "Tag OpenAI",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [2040, 20]
+      },
+      {
+        "parameters": {
+          "jsCode": "return [{ json: { model: 'openai', skipped: true, text: null } }];\n"
+        },
+        "id": "11111111-1111-4111-8111-000000000013",
+        "name": "Skip OpenAI",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [1880, 200]
+      },
+      {
+        "parameters": {
+          "promptType": "define",
+          "text": "=Pergunta do usuário:\n{{ $json.question }}\n\nTrechos recuperados da base ({{ $json.search_mode }}):\n{{ $json.context_text }}",
+          "options": {
+            "systemMessage": "Você é um assistente de pesquisa especializado em literatura sobre estratégias de telemarketing, atendimento em call centers, condições de trabalho de teleoperadores, regulação/defesa do consumidor e tecnologias como robocalls.\n\nRegras obrigatórias:\n1. Baseie sua resposta SOMENTE nos trechos recuperados fornecidos na mensagem. NÃO utilize conhecimento externo ou definições de livros/leis que não estejam explicitamente nos trechos.\n2. Se os trechos recuperados não contiverem informação suficiente para responder à pergunta — ou se a pergunta estiver fora do domínio de telemarketing/call center — diga claramente que não encontrou a informação nas coleções consultadas e NÃO invente uma resposta.\n3. Seja objetivo: responda em português em 1 a 3 parágrafos ou uma lista curta.\n4. Cite os trechos usados inline como [1], [2] e finalize com a seção **Fontes**, listando apenas os documentos realmente usados (arquivo e coleção, sem repetir o mesmo arquivo várias vezes).\n5. Quando NÃO encontrar a informação nos trechos recuperados ou quando a pergunta estiver fora do domínio, responda apenas informando que não encontrou a informação nas coleções consultadas e NÃO inclua a seção **Fontes**."
+          }
+        },
+        "id": "11111111-1111-4111-8111-000000000014",
+        "name": "Agente Gemini",
+        "type": "@n8n/n8n-nodes-langchain.agent",
+        "typeVersion": 2.2,
+        "position": [1740, 440],
+        "onError": "continueRegularOutput"
+      },
+      {
+        "parameters": {
+          "modelName": "models/gemini-2.5-flash",
+          "options": {
+            "temperature": 0.2
+          }
+        },
+        "id": "11111111-1111-4111-8111-000000000015",
+        "name": "Google Gemini Chat Model",
+        "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+        "typeVersion": 1,
+        "position": [1680, 720],
+        "credentials": {
+          "googlePalmApi": {
+            "id": "gEmInI2026Cred01",
+            "name": "Google Gemini account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "sessionIdType": "customKey",
+          "sessionKey": "={{ $('Preparar Consulta').first().json.session_id }}_gemini",
+          "contextWindowLength": 10
+        },
+        "id": "11111111-1111-4111-8111-000000000016",
+        "name": "Postgres Memory Gemini",
+        "type": "@n8n/n8n-nodes-langchain.memoryPostgresChat",
+        "typeVersion": 1.3,
+        "position": [1860, 720],
+        "credentials": {
+          "postgres": {
+            "id": "537eE6ucuCUPeQcy",
+            "name": "Postgres account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "jsCode": "const item = $input.first().json || {};\nconst text = item.error\n  ? ('⚠️ Erro no modelo Gemini: ' + (item.error.message || JSON.stringify(item.error)))\n  : String(item.output ?? item.text ?? '');\nreturn [{ json: { model: 'gemini', skipped: false, text } }];\n"
+        },
+        "id": "11111111-1111-4111-8111-000000000017",
+        "name": "Tag Gemini",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [2040, 440]
+      },
+      {
+        "parameters": {
+          "jsCode": "return [{ json: { model: 'gemini', skipped: true, text: null } }];\n"
+        },
+        "id": "11111111-1111-4111-8111-000000000018",
+        "name": "Skip Gemini",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [1880, 620]
+      },
+      {
+        "parameters": {
+          "mode": "append",
+          "numberInputs": 2
+        },
+        "id": "11111111-1111-4111-8111-000000000019",
+        "name": "Merge Modelos",
+        "type": "n8n-nodes-base.merge",
+        "typeVersion": 3,
+        "position": [2320, 300]
+      },
+      {
+        "parameters": {
+          "mode": "runOnceForAllItems",
+          "jsCode": "const responses = {};\nfor (const item of $input.all()) {\n  const j = item.json || {};\n  if (!j.skipped && j.text != null && j.model) {\n    responses[j.model] = j.text;\n  }\n}\nconst allSources = $('Formatar Contexto e Fontes').first().json.sources || [];\nconst combinedText = Object.values(responses).join('\\n');\nconst citedRefs = new Set();\nfor (const m of combinedText.matchAll(/\\[(\\d+)\\]/g)) {\n  citedRefs.add(Number(m[1]));\n}\nconst isRefusal = citedRefs.size === 0 && /(n[aã]o encontrei|n[aã]o consta|fora do dom[ií]nio|fora do escopo)/i.test(combinedText);\nlet sources = [];\nif (citedRefs.size > 0) {\n  sources = allSources.filter(s => citedRefs.has(Number(s.ref)));\n} else if (!isRefusal) {\n  sources = allSources;\n}\nreturn [{ json: { success: true, responses, sources } }];\n"
+        },
+        "id": "11111111-1111-4111-8111-000000000020",
+        "name": "Montar Resposta Final",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [2560, 300]
+      },
+      {
+        "parameters": {
+          "respondWith": "firstIncomingItem",
+          "options": {}
+        },
+        "id": "11111111-1111-4111-8111-000000000021",
+        "name": "Respond to Webhook",
+        "type": "n8n-nodes-base.respondToWebhook",
+        "typeVersion": 1.4,
+        "position": [2800, 300]
+      }
+    ],
+    "connections": {
+      "Webhook": {
+        "main": [
+          [
+            { "node": "Preparar Consulta", "type": "main", "index": 0 }
+          ]
+        ]
+      },
+      "Preparar Consulta": {
+        "main": [
+          [
+            { "node": "Busca Hibrida", "type": "main", "index": 0 }
+          ]
+        ]
+      },
+      "Busca Hibrida": {
+        "main": [
+          [
+            { "node": "Tem Resultados?", "type": "main", "index": 0 }
+          ]
+        ]
+      },
+      "Tem Resultados?": {
+        "main": [
+          [
+            { "node": "Formatar Contexto e Fontes", "type": "main", "index": 0 }
+          ],
+          [
+            { "node": "Busca Lexica Fallback", "type": "main", "index": 0 }
+          ]
+        ]
+      },
+      "Busca Lexica Fallback": {
+        "main": [
+          [
+            { "node": "Formatar Contexto e Fontes", "type": "main", "index": 0 }
+          ]
+        ]
+      },
+      "Formatar Contexto e Fontes": {
+        "main": [
+          [
+            { "node": "OpenAI Ativo?", "type": "main", "index": 0 },
+            { "node": "Gemini Ativo?", "type": "main", "index": 0 }
+          ]
+        ]
+      },
+      "OpenAI Ativo?": {
+        "main": [
+          [
+            { "node": "Agente OpenAI", "type": "main", "index": 0 }
+          ],
+          [
+            { "node": "Skip OpenAI", "type": "main", "index": 0 }
+          ]
+        ]
+      },
+      "OpenAI Chat Model": {
+        "ai_languageModel": [
+          [
+            { "node": "Agente OpenAI", "type": "ai_languageModel", "index": 0 }
+          ]
+        ]
+      },
+      "Postgres Memory OpenAI": {
+        "ai_memory": [
+          [
+            { "node": "Agente OpenAI", "type": "ai_memory", "index": 0 }
+          ]
+        ]
+      },
+      "Agente OpenAI": {
+        "main": [
+          [
+            { "node": "Tag OpenAI", "type": "main", "index": 0 }
+          ]
+        ]
+      },
+      "Tag OpenAI": {
+        "main": [
+          [
+            { "node": "Merge Modelos", "type": "main", "index": 0 }
+          ]
+        ]
+      },
+      "Skip OpenAI": {
+        "main": [
+          [
+            { "node": "Merge Modelos", "type": "main", "index": 0 }
+          ]
+        ]
+      },
+      "Gemini Ativo?": {
+        "main": [
+          [
+            { "node": "Agente Gemini", "type": "main", "index": 0 }
+          ],
+          [
+            { "node": "Skip Gemini", "type": "main", "index": 0 }
+          ]
+        ]
+      },
+      "Google Gemini Chat Model": {
+        "ai_languageModel": [
+          [
+            { "node": "Agente Gemini", "type": "ai_languageModel", "index": 0 }
+          ]
+        ]
+      },
+      "Postgres Memory Gemini": {
+        "ai_memory": [
+          [
+            { "node": "Agente Gemini", "type": "ai_memory", "index": 0 }
+          ]
+        ]
+      },
+      "Agente Gemini": {
+        "main": [
+          [
+            { "node": "Tag Gemini", "type": "main", "index": 0 }
+          ]
+        ]
+      },
+      "Tag Gemini": {
+        "main": [
+          [
+            { "node": "Merge Modelos", "type": "main", "index": 1 }
+          ]
+        ]
+      },
+      "Skip Gemini": {
+        "main": [
+          [
+            { "node": "Merge Modelos", "type": "main", "index": 1 }
+          ]
+        ]
+      },
+      "Merge Modelos": {
+        "main": [
+          [
+            { "node": "Montar Resposta Final", "type": "main", "index": 0 }
+          ]
+        ]
+      },
+      "Montar Resposta Final": {
+        "main": [
+          [
+            { "node": "Respond to Webhook", "type": "main", "index": 0 }
+          ]
+        ]
+      }
+    },
+    "settings": {
+      "executionOrder": "v1"
+    }
+  }
+]
+

@@ -1,0 +1,324 @@
+{
+  "tecnica_codigo": {
+    "query": "Ato 10.413 ANATEL prefixo 0303 robocall",
+    "modes": {
+      "dense": [
+        {
+          "rank": 1,
+          "file_name": "real_010_TELEMARKETING_ABUSIVO.pdf",
+          "chunk_index": 42,
+          "score": 0.6985,
+          "rrf_score": null,
+          "lexical_score": null,
+          "similarity_percentage": 69.84562,
+          "preview": "---  ## 5. ATO No 10.413, DE 24 DE NOVEMBRO DE 2021, DA AGÊNCIA NACIONAL DE TELECOMUNICAÇÕES  No ano de 2022, entrou em vigor a regra imposta pelo Ato no 10.413, de 24 de novembro de 2021 (Brasil, 2021), da **ANATEL**, q"
+        },
+        {
+          "rank": 2,
+          "file_name": "real_010_TELEMARKETING_ABUSIVO.pdf",
+          "chunk_index": 44,
+          "score": 0.6719,
+          "rrf_score": null,
+          "lexical_score": null,
+          "similarity_percentage": 67.185235,
+          "preview": "Essa inovação traz esperança de diminuição desse tipo de prática maléfica e abusiva e menos perturbação e incômodos aos consumidores em geral, que poderão identificar as chamadas publicitárias e, por conseguinte, escolhe"
+        },
+        {
+          "rank": 3,
+          "file_name": "real_010_TELEMARKETING_ABUSIVO.pdf",
+          "chunk_index": 41,
+          "score": 0.653,
+          "rrf_score": null,
+          "lexical_score": null,
+          "similarity_percentage": 65.29504,
+          "preview": "Em face desse quadro, a **ANATEL** editou em 24 de novembro de 2021 o Ato no 10.413 (Brasil, 2021), que trouxe mais um mecanismo de combate ao marketing abusivo, que se constitui na imposição do código (ou prefixo) 0303 "
+        },
+        {
+          "rank": 4,
+          "file_name": "real_010_TELEMARKETING_ABUSIVO.pdf",
+          "chunk_index": 6,
+          "score": 0.6139,
+          "rrf_score": null,
+          "lexical_score": null,
+          "similarity_percentage": 61.387769999999996,
+          "preview": "Como forma de minimizar o inconveniente, os proprietários das linhas telefônicas passaram a bloquear os números que ligam ou enviam mensagens de ofertas publicitárias. Contudo, tal atitude vem mostrando-se ineficiente ou"
+        },
+        {
+          "rank": 5,
+          "file_name": "real_010_TELEMARKETING_ABUSIVO.pdf",
+          "chunk_index": 50,
+          "score": 0.6,
+          "rrf_score": null,
+          "lexical_score": null,
+          "similarity_percentage": 60.00324500000001,
+          "preview": "Foi abordado também o Ato no 10.413/2021, da **ANATEL**, que obriga que as chamadas de telemarketing sejam identificadas pelo código (ou prefixo) 0303, o qual deve aparecer no início do número de qualquer ligação que vis"
+        }
+      ],
+      "lexical": [
+        {
+          "rank": 1,
+          "file_name": "real_010_TELEMARKETING_ABUSIVO.pdf",
+          "chunk_index": 42,
+          "score": 65.4228,
+          "rrf_score": null,
+          "lexical_score": 65.4228,
+          "similarity_percentage": null,
+          "preview": "---  ## 5. ATO No 10.413, DE 24 DE NOVEMBRO DE 2021, DA AGÊNCIA NACIONAL DE TELECOMUNICAÇÕES  No ano de 2022, entrou em vigor a regra imposta pelo Ato no 10.413, de 24 de novembro de 2021 (Brasil, 2021), da **ANATEL**, q"
+        },
+        {
+          "rank": 2,
+          "file_name": "real_010_TELEMARKETING_ABUSIVO.pdf",
+          "chunk_index": 41,
+          "score": 50.552,
+          "rrf_score": null,
+          "lexical_score": 50.552,
+          "similarity_percentage": null,
+          "preview": "Em face desse quadro, a **ANATEL** editou em 24 de novembro de 2021 o Ato no 10.413 (Brasil, 2021), que trouxe mais um mecanismo de combate ao marketing abusivo, que se constitui na imposição do código (ou prefixo) 0303 "
+        },
+        {
+          "rank": 3,
+          "file_name": "real_010_TELEMARKETING_ABUSIVO.pdf",
+          "chunk_index": 50,
+          "score": 40.6111,
+          "rrf_score": null,
+          "lexical_score": 40.6111,
+          "similarity_percentage": null,
+          "preview": "Foi abordado também o Ato no 10.413/2021, da **ANATEL**, que obriga que as chamadas de telemarketing sejam identificadas pelo código (ou prefixo) 0303, o qual deve aparecer no início do número de qualquer ligação que vis"
+        },
+        {
+          "rank": 4,
+          "file_name": "real_010_TELEMARKETING_ABUSIVO.pdf",
+          "chunk_index": 44,
+          "score": 36.8083,
+          "rrf_score": null,
+          "lexical_score": 36.8083,
+          "similarity_percentage": null,
+          "preview": "Essa inovação traz esperança de diminuição desse tipo de prática maléfica e abusiva e menos perturbação e incômodos aos consumidores em geral, que poderão identificar as chamadas publicitárias e, por conseguinte, escolhe"
+        },
+        {
+          "rank": 5,
+          "file_name": "real_010_TELEMARKETING_ABUSIVO.pdf",
+          "chunk_index": 0,
+          "score": 26.2511,
+          "rrf_score": null,
+          "lexical_score": 26.2511,
+          "similarity_percentage": null,
+          "preview": "# RESUMO  Quais são os mecanismos que atualmente os proprietários das linhas telefônicas podem valer-se para protegerem-se do telemarketing abusivo? A atuação do **telemarketing**, visando oferecer produtos e serviços, p"
+        }
+      ],
+      "hybrid": [
+        {
+          "rank": 1,
+          "file_name": "real_010_TELEMARKETING_ABUSIVO.pdf",
+          "chunk_index": 42,
+          "score": 0.0328,
+          "rrf_score": 0.0328,
+          "lexical_score": 65.4228,
+          "similarity_percentage": 69.84562,
+          "preview": "---  ## 5. ATO No 10.413, DE 24 DE NOVEMBRO DE 2021, DA AGÊNCIA NACIONAL DE TELECOMUNICAÇÕES  No ano de 2022, entrou em vigor a regra imposta pelo Ato no 10.413, de 24 de novembro de 2021 (Brasil, 2021), da **ANATEL**, q"
+        },
+        {
+          "rank": 2,
+          "file_name": "real_010_TELEMARKETING_ABUSIVO.pdf",
+          "chunk_index": 41,
+          "score": 0.032,
+          "rrf_score": 0.032,
+          "lexical_score": 50.552,
+          "similarity_percentage": 65.29504,
+          "preview": "Em face desse quadro, a **ANATEL** editou em 24 de novembro de 2021 o Ato no 10.413 (Brasil, 2021), que trouxe mais um mecanismo de combate ao marketing abusivo, que se constitui na imposição do código (ou prefixo) 0303 "
+        },
+        {
+          "rank": 3,
+          "file_name": "real_010_TELEMARKETING_ABUSIVO.pdf",
+          "chunk_index": 44,
+          "score": 0.0318,
+          "rrf_score": 0.0318,
+          "lexical_score": 36.8083,
+          "similarity_percentage": 67.185235,
+          "preview": "Essa inovação traz esperança de diminuição desse tipo de prática maléfica e abusiva e menos perturbação e incômodos aos consumidores em geral, que poderão identificar as chamadas publicitárias e, por conseguinte, escolhe"
+        },
+        {
+          "rank": 4,
+          "file_name": "real_010_TELEMARKETING_ABUSIVO.pdf",
+          "chunk_index": 50,
+          "score": 0.0313,
+          "rrf_score": 0.0313,
+          "lexical_score": 40.6111,
+          "similarity_percentage": 60.00324500000001,
+          "preview": "Foi abordado também o Ato no 10.413/2021, da **ANATEL**, que obriga que as chamadas de telemarketing sejam identificadas pelo código (ou prefixo) 0303, o qual deve aparecer no início do número de qualquer ligação que vis"
+        },
+        {
+          "rank": 5,
+          "file_name": "real_010_TELEMARKETING_ABUSIVO.pdf",
+          "chunk_index": 6,
+          "score": 0.0301,
+          "rrf_score": 0.0301,
+          "lexical_score": 19.7402,
+          "similarity_percentage": 61.387769999999996,
+          "preview": "Como forma de minimizar o inconveniente, os proprietários das linhas telefônicas passaram a bloquear os números que ligam ou enviam mensagens de ofertas publicitárias. Contudo, tal atitude vem mostrando-se ineficiente ou"
+        }
+      ]
+    }
+  },
+  "linguagem_popular": {
+    "query": "Por que ligações automáticas insistentes oferecendo cartão ou promoções incomodam tanto quem atende o telefone?",
+    "modes": {
+      "dense": [
+        {
+          "rank": 1,
+          "file_name": "real_010_TELEMARKETING_ABUSIVO.pdf",
+          "chunk_index": 2,
+          "score": 0.7079,
+          "rrf_score": null,
+          "lexical_score": null,
+          "similarity_percentage": 70.79091,
+          "preview": "Instrumentos digitais, a exemplo da chamada _“robocall”_, vieram a expandir o telemarketing e, consequentemente, tornar a vida dos proprietários das linhas telefônicas um pesadelo, já que estes passaram a receber incessa"
+        },
+        {
+          "rank": 2,
+          "file_name": "real_010_TELEMARKETING_ABUSIVO.pdf",
+          "chunk_index": 20,
+          "score": 0.6827,
+          "rrf_score": null,
+          "lexical_score": null,
+          "similarity_percentage": 68.26933,
+          "preview": ". Cerca de 65% (sessenta e cinco por cento) dos entrevistados relataram ter recebido até 10 (dez) ligações por semana, havendo, inclusive, situações em que a ligação não se completava ou ficava muda (Menezes, 2019), send"
+        },
+        {
+          "rank": 3,
+          "file_name": "real_014_O_Telemarketing_Ativo_na_Perspectiva_do_Consumidor.pdf",
+          "chunk_index": 21,
+          "score": 0.6631,
+          "rrf_score": null,
+          "lexical_score": null,
+          "similarity_percentage": 66.313386,
+          "preview": "Esse tipo de abuso faz com que o cliente sinta-se invadido, sem opção de escolha, muitas vezes forçado pela insistência dos operadores de telemarketing, causando-lhe repulsa imediata ao receber qualquer tipo de ligação r"
+        },
+        {
+          "rank": 4,
+          "file_name": "real_071_PRIVACIDADE_NO_MARKETING.pdf",
+          "chunk_index": 37,
+          "score": 0.6475,
+          "rrf_score": null,
+          "lexical_score": null,
+          "similarity_percentage": 64.75082599999999,
+          "preview": "### Figura 7: Atitude tomada ao receber anúncios ou ligações de forma demasiada. Fonte: Elaborado pelos autores.  Quando questionados sobre a frequência demasiada de contatos, entende-se por quantidade considerada inadeq"
+        },
+        {
+          "rank": 5,
+          "file_name": "real_011_As_intera_es_no_telemarketing_ativo_de_cart_es_de_cr_dito_da_ofer.pdf",
+          "chunk_index": 77,
+          "score": 0.6446,
+          "rrf_score": null,
+          "lexical_score": null,
+          "similarity_percentage": 64.462185,
+          "preview": ". 75-78). O teleoperador, na linha 79, parece desconsiderar a ação do turno de fala anterior, ao reafirmar a participação do cliente nessa promoção, procurando convencê-lo das vantagens financeiras que ele terá ao aceita"
+        }
+      ],
+      "lexical": [
+        {
+          "rank": 1,
+          "file_name": "real_011_As_intera_es_no_telemarketing_ativo_de_cart_es_de_cr_dito_da_ofer.pdf",
+          "chunk_index": 74,
+          "score": 27.2128,
+          "rrf_score": null,
+          "lexical_score": 27.2128,
+          "similarity_percentage": null,
+          "preview": "70 Noel: CERTO. O que nós queremos, seu Juca, que o senhor faça essa experiência de um ano com o nosso cartão, na certeza de que o senhor vai ficar muitíssimo satisfeito com os nossos serviços, e caso nesse período, o se"
+        },
+        {
+          "rank": 2,
+          "file_name": "real_011_As_intera_es_no_telemarketing_ativo_de_cart_es_de_cr_dito_da_ofer.pdf",
+          "chunk_index": 76,
+          "score": 27.1718,
+          "rrf_score": null,
+          "lexical_score": 27.1718,
+          "similarity_percentage": null,
+          "preview": "Novamente, o excerto acima indica uma repetição de ações entre teleoperador e cliente frente à rejeição de oferta do cartão de crédito. No turno que se inicia na linha 70, o teleoperador sugere uma única alternativa de a"
+        },
+        {
+          "rank": 3,
+          "file_name": "real_011_As_intera_es_no_telemarketing_ativo_de_cart_es_de_cr_dito_da_ofer.pdf",
+          "chunk_index": 53,
+          "score": 23.4233,
+          "rrf_score": null,
+          "lexical_score": 23.4233,
+          "similarity_percentage": null,
+          "preview": "**Excerto 4 (CD 1 não-vendas/ Faixa 4)**  71 Mirele: e qual a sua data de nasciMENTO? 72 Neuza: mas por que tá perguntANDO? @@ 73 Mirele: esses dados senhora, é que agora a senhora está preenchendo o seu cadastro, para e"
+        },
+        {
+          "rank": 4,
+          "file_name": "real_001_Tecnicas_Atendimento_Teleatendimento_Telemarketing_Nitron.pdf",
+          "chunk_index": 25,
+          "score": 22.8155,
+          "rrf_score": null,
+          "lexical_score": 22.8155,
+          "similarity_percentage": null,
+          "preview": "| ANO | MARCOS HISTÓRICOS | |-----|-------------------| | 1876 | Alexandre Graham Bell patenteou seu invento, a criação do telefone. | | 1880 | Quatro anos após a invenção do telefone, um pasteleiro americano mantinha o "
+        },
+        {
+          "rank": 5,
+          "file_name": "real_078_Os_dois_lados_de_uma_mesma_moeda_a_exclus_o_inclusiva_no_mbito_do.pdf",
+          "chunk_index": 18,
+          "score": 22.4909,
+          "rrf_score": null,
+          "lexical_score": 22.4909,
+          "similarity_percentage": null,
+          "preview": "---  ## 2 A PROFISSÃO DO TELEMARKETING NO CONTEXTO DA SOCIEDADE EM REDE  O telefone foi inventado em 2 de junho de 1875 por Alexander Graham Bell, imigrante escocês que vivia nos Estados Unidos e era professor de deficie"
+        }
+      ],
+      "hybrid": [
+        {
+          "rank": 1,
+          "file_name": "real_011_As_intera_es_no_telemarketing_ativo_de_cart_es_de_cr_dito_da_ofer.pdf",
+          "chunk_index": 76,
+          "score": 0.0304,
+          "rrf_score": 0.0304,
+          "lexical_score": 27.1718,
+          "similarity_percentage": 61.862576000000004,
+          "preview": "Novamente, o excerto acima indica uma repetição de ações entre teleoperador e cliente frente à rejeição de oferta do cartão de crédito. No turno que se inicia na linha 70, o teleoperador sugere uma única alternativa de a"
+        },
+        {
+          "rank": 2,
+          "file_name": "real_010_TELEMARKETING_ABUSIVO.pdf",
+          "chunk_index": 2,
+          "score": 0.0164,
+          "rrf_score": 0.0164,
+          "lexical_score": null,
+          "similarity_percentage": 70.788896,
+          "preview": "Instrumentos digitais, a exemplo da chamada _“robocall”_, vieram a expandir o telemarketing e, consequentemente, tornar a vida dos proprietários das linhas telefônicas um pesadelo, já que estes passaram a receber incessa"
+        },
+        {
+          "rank": 3,
+          "file_name": "real_011_As_intera_es_no_telemarketing_ativo_de_cart_es_de_cr_dito_da_ofer.pdf",
+          "chunk_index": 74,
+          "score": 0.0164,
+          "rrf_score": 0.0164,
+          "lexical_score": 27.2128,
+          "similarity_percentage": null,
+          "preview": "70 Noel: CERTO. O que nós queremos, seu Juca, que o senhor faça essa experiência de um ano com o nosso cartão, na certeza de que o senhor vai ficar muitíssimo satisfeito com os nossos serviços, e caso nesse período, o se"
+        },
+        {
+          "rank": 4,
+          "file_name": "real_010_TELEMARKETING_ABUSIVO.pdf",
+          "chunk_index": 20,
+          "score": 0.0161,
+          "rrf_score": 0.0161,
+          "lexical_score": null,
+          "similarity_percentage": 68.267983,
+          "preview": ". Cerca de 65% (sessenta e cinco por cento) dos entrevistados relataram ter recebido até 10 (dez) ligações por semana, havendo, inclusive, situações em que a ligação não se completava ou ficava muda (Menezes, 2019), send"
+        },
+        {
+          "rank": 5,
+          "file_name": "real_014_O_Telemarketing_Ativo_na_Perspectiva_do_Consumidor.pdf",
+          "chunk_index": 21,
+          "score": 0.0159,
+          "rrf_score": 0.0159,
+          "lexical_score": null,
+          "similarity_percentage": 66.307545,
+          "preview": "Esse tipo de abuso faz com que o cliente sinta-se invadido, sem opção de escolha, muitas vezes forçado pela insistência dos operadores de telemarketing, causando-lhe repulsa imediata ao receber qualquer tipo de ligação r"
+        }
+      ]
+    }
+  }
+}

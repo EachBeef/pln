@@ -532,7 +532,7 @@
                             <!-- File Upload -->
                             <div>
                                 <label class="block text-sm font-medium text-gray-700 mb-2">
-                                    Selecione um arquivo PDF, DOCX, TXT ou MD
+                                    Selecione um ou mais arquivos PDF, DOCX, TXT ou MD
                                 </label>
                                 <div id="upload-zone" class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center transition-all duration-200 hover:border-blue-400 hover:bg-blue-50 relative overflow-hidden">
                                     <!-- Background decoration -->
@@ -543,7 +543,7 @@
                                         <div class="absolute top-1/3 right-1/3 w-10 h-10 bg-yellow-500 rounded-full"></div>
                                     </div>
                                     
-                                    <input type="file" id="file-input" class="hidden" accept=".pdf,.docx,.txt,.md">
+                                    <input type="file" id="file-input" class="hidden" accept=".pdf,.docx,.txt,.md" multiple>
                                     <div id="upload-placeholder" class="space-y-4 relative z-10">
                                         <div class="flex flex-col items-center space-y-3">
                                             <div class="relative">
@@ -555,7 +555,7 @@
                                             <div class="text-center space-y-2">
                                                 <label for="file-input" class="file-input-label relative cursor-pointer bg-blue-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors inline-flex items-center space-x-2">
                                                     <i data-lucide="file-plus" class="w-4 h-4"></i>
-                                                    <span>Selecionar arquivo</span>
+                                                    <span>Selecionar arquivos</span>
                                                 </label>
                                                 <p class="text-sm text-gray-500">ou arraste e solte aqui</p>
                                                 <p class="text-xs text-gray-400">PDF, DOCX, TXT ou MD (máx. 10MB)</p>
@@ -628,7 +628,7 @@
                                     🧪 Testar Charset
                                 </button>
                                 <button id="upload-btn" class="bg-blue-600 text-white px-3 py-1.5 rounded-md hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed text-sm">
-                                    📊 Processar Documento
+                                    📊 Processar Documentos
                                 </button>
                             </div>
 
@@ -2008,7 +2008,8 @@ DOCUMENTO:
                     const files = e.dataTransfer.files;
                     if (files.length > 0 && fileInput) {
                         fileInput.files = files;
-                        handleFileSelection(files[0]);
+                        // Adicionar todos os arquivos soltos na fila
+                        Array.from(files).forEach(f => handleFileSelection(f));
                     }
                 });
             }
@@ -2016,8 +2017,8 @@ DOCUMENTO:
             // File input change event
             if (fileInput) {
                 fileInput.addEventListener('change', (e) => {
-                    const file = e.target.files[0];
-                    handleFileSelection(file);
+                    // Adicionar todos os arquivos selecionados na fila
+                    Array.from(e.target.files || []).forEach(f => handleFileSelection(f));
                 });
             }
             
@@ -2142,6 +2143,13 @@ DOCUMENTO:
         function addFileToQueue(file) {
             console.log('📋 Adicionando à fila:', file.name);
             
+            // Evitar adicionar o mesmo arquivo duas vezes enquanto ainda não foi processado
+            const alreadyQueued = selectedFiles.some(f => f.name === file.name && f.size === file.size && f.status !== 'completed');
+            if (alreadyQueued) {
+                console.log('⚠️ Arquivo já está na fila:', file.name);
+                return;
+            }
+            
             // Create unique ID for file
             const fileId = Date.now() + '_' + Math.random().toString(36).substr(2, 9);
             
@@ -2232,7 +2240,9 @@ DOCUMENTO:
             
             // Upload button event
             console.log('🔍 DEBUG: Verificando uploadBtn para event listener...', !!uploadBtn);
-            if (uploadBtn) {
+            // Registrar o listener apenas uma vez (updateFilesQueue é chamada a cada mudança na fila)
+            if (uploadBtn && !uploadBtn.dataset.uploadListenerAttached) {
+                uploadBtn.dataset.uploadListenerAttached = 'true';
                 console.log('✅ Botão upload encontrado, adicionando event listener');
                 uploadBtn.addEventListener('click', async () => {
                     console.log('🚀 Botão upload clicado!');
@@ -2265,208 +2275,212 @@ DOCUMENTO:
                         selectedFiles: selectedFiles.length
                     });
                     
-                    // Usar arquivo da fila em vez de fileInput
-                    const file = selectedFiles.length > 0 ? selectedFiles[0].file : fileInput.files[0];
+                    // Fila de arquivos: processa todos os pendentes (prontos ou com erro), um por vez
+                    if (selectedFiles.length === 0 && fileInput && fileInput.files && fileInput.files.length > 0) {
+                        Array.from(fileInput.files).forEach(f => addFileToQueue(f));
+                    }
+                    const pendingItems = selectedFiles.filter(f => f.status !== 'completed');
                     const collectionSelect = document.getElementById('upload-collection-select');
+                    const targetCollection = collectionSelect ? collectionSelect.value.trim() : '';
                     
-                    console.log('📁 Arquivo para upload:', file ? file.name : 'nenhum');
-                    console.log('📋 Collection selecionada:', collectionSelect.value);
+                    console.log('📁 Arquivos para upload:', pendingItems.map(f => f.name));
+                    console.log('📋 Collection selecionada:', targetCollection);
                     
-                    if (!file) {
+                    if (pendingItems.length === 0) {
                         console.log('❌ Nenhum arquivo encontrado');
-                        showToast('Selecione um arquivo primeiro', 'warning');
+                        showToast('Selecione um ou mais arquivos primeiro', 'warning');
                         return;
                     }
                     
-                    if (!collectionSelect.value) {
+                    if (!targetCollection) {
                         console.log('❌ Collection não selecionada');
-                        showToast('Selecione uma collection primeiro', 'warning');
+                        showToast('Selecione uma collection primeiro antes de processar', 'warning');
                         return;
                     }
                     
                     console.log('✅ Todas as validações passaram, iniciando upload...');
                     
-                    // Re-selecionar elementos de progresso após criação dinâmica
-                    progressBar = document.getElementById('upload-progress-bar');
-                    progressText = document.getElementById('upload-progress-text');
-                    
-                    console.log('🎯 Elementos re-selecionados:', {
-                        progressBar: !!progressBar,
-                        progressText: !!progressText
-                    });
-                    
-                    // Gerar session_id único para este upload
-                    const sessionId = 'upload_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
-                    console.log('🆔 Session ID gerado:', sessionId);
-                    
-                    const formData = new FormData();
-                    formData.append('file', file);
-                    formData.append('collection_name', collectionSelect.value);
-                    formData.append('enhance', document.getElementById('upload-enhance').value);
-                    formData.append('session_id', sessionId);
-                    
                     uploadBtn.disabled = true;
-                    uploadProgress.classList.remove('hidden');
-                    updateVectorizationStatus('processing', 'Iniciando processamento...');
+                    let successCount = 0;
+                    let errorCount = 0;
                     
-                    // Configurar listener para progresso em tempo real
-                    let progressInterval = null;
-                    
-                    const uploadProgressListener = (data) => {
-                        console.log('📡 Progresso recebido no front-end:', data);
+                    // Processar cada arquivo da fila em sequência (um upload por vez)
+                    for (let fileIndex = 0; fileIndex < pendingItems.length; fileIndex++) {
+                        const fileItem = pendingItems[fileIndex];
+                        const file = fileItem.file;
+                        const isLastFile = fileIndex === pendingItems.length - 1;
                         
-                        console.log('🔍 Elementos DOM:', {
-                            progressBar: !!progressBar,
-                            progressText: !!progressText,
-                            progressBarWidth: progressBar ? progressBar.style.width : 'N/A'
-                        });
-                        
-                        if (data.step && data.progress !== undefined && data.message) {
-                            console.log('✅ Atualizando progresso:', data.progress + '%');
-                            
-                            // Atualizar barra de progresso
-                            if (progressBar) {
-                                progressBar.style.width = `${data.progress}%`;
-                                console.log('📊 Barra atualizada para:', progressBar.style.width);
-                            }
-                            
-                            // Atualizar texto de progresso
-                            if (progressText) {
-                                progressText.textContent = `${data.message} (${data.progress}%)`;
-                                console.log('📝 Texto atualizado para:', progressText.textContent);
-                            }
-                            
-                            // Atualizar status baseado no step
-                            if (data.step === 'error') {
-                                updateVectorizationStatus('error', data.message);
-                            } else if (data.step === 'completed') {
-                                updateVectorizationStatus('success', data.message);
-                            } else {
-                                updateVectorizationStatus('processing', data.message);
-                            }
-                        } else {
-                            console.log('⚠️ Dados de progresso incompletos:', data);
+                        // Ignorar arquivos removidos da fila durante o processamento
+                        if (!selectedFiles.includes(fileItem)) {
+                            continue;
                         }
-                    };
-                    
-                    // Adicionar listener temporário para este upload
-                    socket.on('upload_progress', uploadProgressListener);
-                    
-                    // Remover listener após 5 minutos (timeout)
-                    const cleanupTimeout = setTimeout(() => {
-                        socket.off('upload_progress', uploadProgressListener);
-                        console.log('📏 Listener de progresso removido por timeout');
-                    }, 300000); // 5 minutos
-                    
-                    try {
-                        const response = await fetch('/api/upload', {
-                            method: 'POST',
-                            body: formData
-                        });
                         
-                        // Limpar listener e timeout
-                        clearTimeout(cleanupTimeout);
-                        socket.off('upload_progress', uploadProgressListener);
-                        console.log('📏 Listener de progresso removido após upload');
-                        
-                        const result = await response.json();
-                        
-                        if (result.success) {
-                            // O progresso já foi atualizado via WebSocket, apenas confirmamos o sucesso
-                            console.log('✅ Upload concluído com sucesso:', result);
-                            
-                            // Show success in progress area
-                            const progressContainer = uploadProgress.querySelector('.bg-gray-100, .bg-green-50, .bg-red-50');
-                            if (progressContainer) {
-                                progressContainer.className = 'bg-green-50 rounded-lg p-4 border border-green-200';
-                                progressContainer.innerHTML = `
-                                    <div class="flex items-center space-x-3 mb-3">
-                                        <i data-lucide="check-circle" class="h-5 w-5 text-green-500"></i>
-                                        <span class="text-sm font-medium text-green-700">Documento processado com sucesso!</span>
-                                    </div>
-                                    <div class="text-sm text-green-600">Arquivo: ${result.file_name}</div>
-                                    <div class="text-sm text-green-600">Collection: ${result.collection_name}</div>
-                                    <div class="text-sm text-green-600">Chunks criados: ${result.chunks_count}</div>
-                                `;
-                            }
-                            
-                            // Update status
-                            updateVectorizationStatus('success', `Documento ${result.file_name} processado com sucesso!`);
-                            
-                            // Show success message
-                            showToast(result.message, 'success');
-                            
-                            // Reload collections to show updated list
-                            await loadCollections();
-                            
-                            // If we're on the collections page, refresh the current view
-                            const collectionsContent = document.getElementById('collections-content');
-                            if (!collectionsContent.classList.contains('hidden')) {
-                                updateCollectionsList();
-                            }
-                            
-                            // Reset form
-                            clearFileSelection();
-                            
-                            setTimeout(() => {
-                                uploadProgress.classList.add('hidden');
-                                const resetProgressBar = document.getElementById('upload-progress-bar');
-                                const resetProgressText = document.getElementById('upload-progress-text');
-                                if (resetProgressBar) resetProgressBar.style.width = '0%';
-                                if (resetProgressText) resetProgressText.textContent = 'Iniciando processamento...';
-                                
-                                // Reset progress container to original state
-                                const resetContainer = uploadProgress.querySelector('.bg-gray-100, .bg-green-50, .bg-red-50');
-                                if (resetContainer) {
-                                    resetContainer.className = 'bg-gray-100 rounded-lg p-4 border border-gray-200';
-                                    resetContainer.innerHTML = `
-                                        <div class="flex items-center space-x-3 mb-3">
-                                            <div class="animate-spin rounded-full h-5 w-5 border-b-2 border-blue-600"></div>
-                                            <span class="text-sm font-medium text-gray-700">Processando documento...</span>
-                                        </div>
-                                        <div class="bg-gray-200 rounded-full h-2">
-                                            <div id="upload-progress-bar" class="bg-blue-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
-                                        </div>
-                                        <div id="upload-progress-text" class="text-sm text-gray-600 mt-2">Iniciando processamento...</div>
-                                    `;
-                                }
-                            }, 3000);
-                        } else {
-                            throw new Error(result.error);
+                        // Pausa entre arquivos para aliviar o limite de requisições da API de embeddings
+                        if (fileIndex > 0) {
+                            await new Promise(resolve => setTimeout(resolve, 2000));
                         }
-                    } catch (error) {
-                        // Limpar listener e timeout em caso de erro
-                        clearTimeout(cleanupTimeout);
-                        socket.off('upload_progress', uploadProgressListener);
-                        console.log('📏 Listener de progresso removido após erro');
                         
-                        console.error('❌ Erro no upload:', error);
-                        progressText.textContent = `Erro: ${error.message}`;
-                        updateVectorizationStatus('error', `Erro no upload: ${error.message}`);
-                        showToast(`Erro no upload: ${error.message}`, 'error');
+                        fileItem.status = 'processing';
+                        updateFilesQueue();
+                        console.log(`📄 Processando arquivo ${fileIndex + 1}/${pendingItems.length}: ${fileItem.name || file.name}`);
                         
-                        // Show error in progress area
-                        const progressContainer = uploadProgress.querySelector('.bg-gray-100, .bg-green-50, .bg-red-50');
-                        if (progressContainer) {
-                            progressContainer.className = 'bg-red-50 rounded-lg p-4 border border-red-200';
-                            progressContainer.innerHTML = `
+                        // Resetar área de progresso para este arquivo
+                        const fileProgressContainer = uploadProgress.querySelector('.bg-red-50, .bg-green-50, .bg-gray-100');
+                        if (fileProgressContainer) {
+                            fileProgressContainer.className = 'bg-gray-100 rounded-lg p-4 border border-gray-200';
+                            fileProgressContainer.innerHTML = `
                                 <div class="flex items-center space-x-3 mb-3">
-                                    <i data-lucide="alert-circle" class="h-5 w-5 text-red-500"></i>
-                                    <span class="text-sm font-medium text-red-700">Erro no processamento</span>
+                                    <div class="animate-spin rounded-full h-5 w-5 border-b-2 border-blue-600"></div>
+                                    <span class="text-sm font-medium text-gray-700">Processando arquivo ${fileIndex + 1} de ${pendingItems.length}...</span>
                                 </div>
-                                <div class="text-sm text-red-600">${error.message}</div>
+                                <div class="bg-gray-200 rounded-full h-2">
+                                    <div id="upload-progress-bar" class="bg-blue-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                                </div>
+                                <div id="upload-progress-text" class="text-sm text-gray-600 mt-2">Iniciando processamento...</div>
                             `;
                         }
-                    } finally {
-                        uploadBtn.disabled = false;
+                        
+                        // Re-selecionar elementos de progresso após criação dinâmica
+                        progressBar = document.getElementById('upload-progress-bar');
+                        progressText = document.getElementById('upload-progress-text');
+                        
+                        // Gerar session_id único para este upload
+                        const sessionId = 'upload_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+                        
+                        const formData = new FormData();
+                        const fileNameToSend = fileItem.name || file.name || 'documento.pdf';
+                        formData.append('file', file, fileNameToSend);
+                        formData.append('collection_name', targetCollection);
+                        formData.append('enhance', document.getElementById('upload-enhance')?.value || 'true');
+                        formData.append('session_id', sessionId);
+                        
+                        uploadBtn.disabled = true;
+                        uploadProgress.classList.remove('hidden');
+                        updateVectorizationStatus('processing', `Processando ${fileNameToSend}...`);
+                        
+                        const uploadProgressListener = (data) => {
+                            if (data.step && data.progress !== undefined && data.message) {
+                                if (progressBar) {
+                                    progressBar.style.width = `${data.progress}%`;
+                                }
+                                if (progressText) {
+                                    const queuePrefix = pendingItems.length > 1 ? `[${fileIndex + 1}/${pendingItems.length}] ` : '';
+                                    progressText.textContent = `${queuePrefix}${data.message} (${data.progress}%)`;
+                                }
+                                if (data.step === 'error') {
+                                    updateVectorizationStatus('error', data.message);
+                                } else if (data.step === 'completed') {
+                                    updateVectorizationStatus('success', data.message);
+                                } else {
+                                    updateVectorizationStatus('processing', data.message);
+                                }
+                            }
+                        };
+                        
+                        socket.on('upload_progress', uploadProgressListener);
+                        const cleanupTimeout = setTimeout(() => {
+                            socket.off('upload_progress', uploadProgressListener);
+                        }, 300000);
+                        
+                        try {
+                            const response = await fetch('/api/upload', {
+                                method: 'POST',
+                                body: formData
+                            });
+                            
+                            clearTimeout(cleanupTimeout);
+                            socket.off('upload_progress', uploadProgressListener);
+                            
+                            const result = await response.json();
+                            
+                            if (result.success) {
+                                fileItem.status = 'completed';
+                                successCount++;
+                                console.log('✅ Upload concluído com sucesso:', result);
+                                
+                                const progressContainer = uploadProgress.querySelector('.bg-gray-100, .bg-green-50, .bg-red-50');
+                                if (progressContainer) {
+                                    progressContainer.className = 'bg-green-50 rounded-lg p-4 border border-green-200';
+                                    progressContainer.innerHTML = `
+                                        <div class="flex items-center space-x-3 mb-3">
+                                            <i data-lucide="check-circle" class="h-5 w-5 text-green-500"></i>
+                                            <span class="text-sm font-medium text-green-700">Documento processado com sucesso!</span>
+                                        </div>
+                                        <div class="text-sm text-green-600">Arquivo: ${result.file_name}</div>
+                                        <div class="text-sm text-green-600">Collection: ${result.collection_name}</div>
+                                        <div class="text-sm text-green-600">Chunks criados: ${result.chunks_count}</div>
+                                    `;
+                                }
+                                
+                                updateVectorizationStatus('success', `Documento ${result.file_name} processado!`);
+                                showToast(`[${fileIndex + 1}/${pendingItems.length}] ${result.file_name} processado com sucesso!`, 'success');
+                            } else {
+                                throw new Error(result.error);
+                            }
+                        } catch (error) {
+                            if (fileItem.status !== 'completed') {
+                                fileItem.status = 'error';
+                                errorCount++;
+                            }
+                            clearTimeout(cleanupTimeout);
+                            socket.off('upload_progress', uploadProgressListener);
+                            
+                            console.error('❌ Erro no upload:', error);
+                            if (progressText) progressText.textContent = `Erro: ${error.message}`;
+                            updateVectorizationStatus('error', `Erro no upload: ${error.message}`);
+                            showToast(`Erro no arquivo ${fileNameToSend}: ${error.message}`, 'error');
+                            
+                            const progressContainer = uploadProgress.querySelector('.bg-gray-100, .bg-green-50, .bg-red-50');
+                            if (progressContainer) {
+                                progressContainer.className = 'bg-red-50 rounded-lg p-4 border border-red-200';
+                                progressContainer.innerHTML = `
+                                    <div class="flex items-center space-x-3 mb-3">
+                                        <i data-lucide="alert-circle" class="h-5 w-5 text-red-500"></i>
+                                        <span class="text-sm font-medium text-red-700">Erro no processamento (${fileNameToSend})</span>
+                                    </div>
+                                    <div class="text-sm text-red-600">${error.message}</div>
+                                `;
+                            }
+                        } finally {
+                            updateFilesQueue();
+                        }
+                    } // Fim do loop da fila
+                    
+                    uploadBtn.disabled = false;
+                    
+                    // Atualizações finais apenas após toda a fila terminar
+                    try {
+                        await loadCollections();
+                        const sel = document.getElementById('upload-collection-select');
+                        if (sel && targetCollection) sel.value = targetCollection;
+                        
+                        const collectionsContent = document.getElementById('collections-content');
+                        if (collectionsContent && !collectionsContent.classList.contains('hidden')) {
+                            updateCollectionsList();
+                        }
+                    } catch (e) {
+                        console.error('Erro ao atualizar collections no final da fila:', e);
+                    }
+                    
+                    if (selectedFiles.every(f => f.status === 'completed')) {
+                        clearFileSelection();
+                    }
+                    
+                    // Resumo final quando houver mais de um arquivo
+                    if (pendingItems.length > 1) {
+                        const summaryType = errorCount === 0 ? 'success' : (successCount === 0 ? 'error' : 'warning');
+                        showToast(`Fila concluída: ${successCount} sucesso(s), ${errorCount} erro(s)`, summaryType);
+                        updateVectorizationStatus(errorCount === 0 ? 'success' : 'error', `Fila concluída: ${successCount} sucesso(s), ${errorCount} erro(s)`);
                     }
                 });
-            } else {
+            } else if (!uploadBtn) {
                 console.log('❌ Botão upload NÃO encontrado! ID:', 'upload-btn');
             }
             
             // Charset test button event
-            if (charsetTestBtn) {
+            // Registrar o listener apenas uma vez
+            if (charsetTestBtn && !charsetTestBtn.dataset.charsetListenerAttached) {
+                charsetTestBtn.dataset.charsetListenerAttached = 'true';
                 console.log('✅ Botão teste charset encontrado, adicionando event listener');
                 charsetTestBtn.addEventListener('click', async () => {
                     console.log('🧪 Botão teste charset clicado!');
@@ -2537,7 +2551,7 @@ DOCUMENTO:
                         charsetTestBtn.textContent = '🧪 Testar Charset';
                     }
                 });
-            } else {
+            } else if (!charsetTestBtn) {
                 console.log('❌ Botão teste charset NÃO encontrado! ID:', 'charset-test-btn');
             }
         }
@@ -6063,10 +6077,17 @@ DOCUMENTO:
 
         function renderStudyResultTables(data) {
             const entities = data.entities || {};
+            const knownKeys = new Set(['PER', 'ORG', 'LOC', 'INSTITUICAO', 'MATERIAL', 'PROCESSO', 'NORMA', 'MISC', 'CODIGO', 'SIGLA', 'TFIDF']);
+            // Rótulos customizados de GLINER_LABELS (ex.: MÉTODO, ESTRATÉGIA) chegam com chaves livres.
+            const customTables = Object.keys(entities)
+                .filter((key) => !knownKeys.has(key))
+                .sort()
+                .map((key) => renderEntityTable(key.replace(/_/g, ' '), entities[key]));
             return [
                 renderGoldenSetTable(data.golden_set_draft),
                 renderStudyGroups(data.study_groups),
                 '<div class="grid md:grid-cols-2 gap-6">',
+                ...customTables,
                 renderEntityTable('PER', entities.PER),
                 renderEntityTable('ORG', entities.ORG),
                 renderEntityTable('LOC', entities.LOC),

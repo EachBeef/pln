@@ -1,0 +1,15 @@
+{
+  "screenshots": {
+    "demo1_ampla": "/home/osmar/pln/backups/relatorio_prints/demo1_ampla.png",
+    "demo2_ausente": "/home/osmar/pln/backups/relatorio_prints/demo2_ausente.png",
+    "demo5_popular": "/home/osmar/pln/backups/relatorio_prints/demo5_popular.png",
+    "demo6_fora_dominio": "/home/osmar/pln/backups/relatorio_prints/demo6_fora_dominio.png",
+    "demo3_especifica": "/home/osmar/pln/backups/relatorio_prints/demo3_especifica.png",
+    "demo4_seguimento": "/home/osmar/pln/backups/relatorio_prints/demo4_seguimento.png"
+  },
+  "n8n_requires_login": true,
+  "notes": [
+    "Qdrant capture error: Locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"text=RUN\").first\n    - locator resolved to <a id=\"0\" role=\"button\">RUN</a>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    58 × waiting for element to be visible, enabled and stable\n       - element is not visible\n     - retrying click action\n       - waiting 500ms\n",
+    "n8n required login at http://localhost:5678/signin?redirect=%252F"
+  ]
+}

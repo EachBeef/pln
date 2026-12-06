@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Relatório Técnico: Agente RAG sobre Estratégias de Telemarketing</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 18mm 18mm 20mm 18mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Liberation Sans", "DejaVu Sans", Arial, sans-serif;
+      font-size: 10pt;
+      line-height: 1.52;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+    }
+
+    /* Cabeçalho moderno em cartão */
+    .report-hero {
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid #0f4c5c;
+    }
+
+    .eyebrow {
+      font-size: 8pt;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #0f766e;
+      margin-bottom: 6px;
+    }
+
+    h1.doc-title {
+      font-size: 16.5pt;
+      line-height: 1.24;
+      color: #0f172a;
+      margin: 0 0 12px 0;
+      font-weight: 700;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 18px;
+      background: #f8fafc;
+      border-left: 4px solid #0f766e;
+      border-radius: 0 6px 6px 0;
+      padding: 10px 14px;
+      font-size: 9.2pt;
+      line-height: 1.45;
+    }
+
+    .meta-grid .meta-label {
+      color: #475569;
+      font-weight: 700;
+    }
+
+    .meta-grid .meta-val {
+      color: #0f172a;
+    }
+
+    /* Seções com selos numéricos */
+    h2 {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 12.2pt;
+      color: #0f172a;
+      margin: 22px 0 10px 0;
+      padding-bottom: 5px;
+      border-bottom: 1px solid #cbd5e1;
+      font-weight: 700;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    h2 .sec-badge {
+      display: inline-block;
+      background: #0f4c5c;
+      color: #ffffff;
+      font-size: 8.8pt;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      letter-spacing: 0.04em;
+    }
+
+    h3 {
+      font-size: 10.8pt;
+      color: #0f4c5c;
+      margin: 15px 0 7px 0;
+      font-weight: 700;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 9px 0;
+      text-align: left;
+      text-indent: 0;
+    }
+
+    code {
+      font-family: "DejaVu Sans Mono", "Liberation Mono", Consolas, monospace;
+      font-size: 8.6pt;
+      background: #f1f5f9;
+      padding: 1px 5px;
+      border-radius: 3px;
+      color: #0f4c5c;
+      border: 1px solid #e2e8f0;
+    }
+
+    /* Tabelas com divisórias horizontais leves */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 12px 0;
+      font-size: 8.9pt;
+      line-height: 1.38;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    th {
+      background: #0f4c5c;
+      color: #ffffff;
+      font-weight: 700;
+      text-align: left;
+      padding: 7px 9px;
+      border-bottom: 2px solid #0b3844;
+    }
+
+    td {
+      padding: 6px 9px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: top;
+      color: #1e293b;
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    tr.total-row td {
+      font-weight: 700;
+      background: #e6f4f1;
+      border-top: 1.5px solid #0f766e;
+      border-bottom: 1.5px solid #0f766e;
+      color: #0f172a;
+    }
+
+    .num {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .table-note {
+      font-size: 8.4pt;
+      color: #475569;
+      margin: -6px 0 12px 0;
+    }
+
+    /* Figuras */
+    .figure-box {
+      margin: 10px 0 12px 0;
+      text-align: center;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 8px;
+    }
+
+    .figure-box img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 4px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .figure-box.chat-shot img {
+      max-height: 128mm;
+      width: auto;
+      max-width: 98%;
+      border: 1px solid #cbd5e1;
+    }
+
+    .figure-box.wide-shot img {
+      max-height: 104mm;
+      width: auto;
+      max-width: 100%;
+    }
+
+    .figure-caption {
+      font-size: 8.4pt;
+      color: #475569;
+      margin-top: 6px;
+      text-align: center;
+    }
+
+    /* Caixa do System Prompt */
+    .prompt-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-left: 4px solid #14b8a6;
+      border-radius: 0 6px 6px 0;
+      padding: 10px 13px;
+      font-family: "DejaVu Sans Mono", "Liberation Mono", Consolas, monospace;
+      font-size: 8.1pt;
+      line-height: 1.44;
+      white-space: pre-wrap;
+      margin: 10px 0 14px 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .prompt-box .box-label {
+      color: #5eead4;
+      font-weight: 700;
+      margin-bottom: 5px;
+      display: block;
+      font-family: "Liberation Sans", Arial, sans-serif;
+      font-size: 8.6pt;
+    }
+
+    /* Cartões de demonstração */
+    .demo-card-header {
+      margin: 16px 0 8px 0;
+      border-left: 4px solid #0f766e;
+      background: #f8fafc;
+      border-radius: 0 6px 6px 0;
+      padding: 8px 12px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .demo-pill-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .demo-pill {
+      display: inline-block;
+      background: #0f4c5c;
+      color: #ffffff;
+      font-size: 7.8pt;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 3px;
+      letter-spacing: 0.05em;
+    }
+
+    .demo-tag {
+      font-size: 8.6pt;
+      color: #475569;
+      font-weight: 700;
+    }
+
+    .demo-question {
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 10pt;
+      line-height: 1.38;
+    }
+
+    .transcript-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 3px solid #0f4c5c;
+      border-radius: 4px;
+      padding: 8px 11px;
+      margin: 8px 0 9px 0;
+      font-size: 9.2pt;
+      line-height: 1.45;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .transcript-box p {
+      margin-bottom: 6px;
+    }
+
+    .transcript-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .transcript-title {
+      font-weight: 700;
+      color: #0f4c5c;
+      margin-bottom: 4px;
+      font-size: 9.2pt;
+    }
+
+    .sources-inline {
+      font-size: 8.3pt;
+      color: #475569;
+      margin-top: 6px;
+      padding-top: 5px;
+      border-top: 1px dashed #cbd5e1;
+      word-break: break-word;
+    }
+
+    .analysis-box {
+      background: #f0fdfa;
+      border: 1px solid #ccfbf1;
+      border-left: 3px solid #0f766e;
+      border-radius: 4px;
+      padding: 8px 11px;
+      margin: 0 0 12px 0;
+      font-size: 9.3pt;
+      line-height: 1.46;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .analysis-title {
+      font-weight: 700;
+      color: #0f4c5c;
+      margin-bottom: 3px;
+      font-size: 9.2pt;
+    }
+
+    .analysis-box p {
+      margin: 0;
+      color: #1e293b;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="report-hero">
+    <div class="eyebrow">Relatório Técnico · Processamento de Linguagem Natural</div>
+    <h1 class="doc-title">Agente RAG sobre literatura de estratégias de telemarketing: recuperação híbrida no Qdrant e automação via n8n</h1>
+    <div class="meta-grid">
+      <div><span class="meta-label">Aluno:</span> <span class="meta-val">José Osmar Batista Alves</span></div>
+      <div><span class="meta-label">Professor:</span> <span class="meta-val">George Hideyuki Kuroki Junior</span></div>
+      <div><span class="meta-label">RA:</span> <span class="meta-val">22350930</span></div>
+      <div><span class="meta-label">Disciplina:</span> <span class="meta-val">Processamento de Linguagem Natural</span></div>
+      <div><span class="meta-label">Curso:</span> <span class="meta-val">Ciência de Dados e Machine Learning</span></div>
+      <div><span class="meta-label">Instituição:</span> <span class="meta-val">CEUB · 2026</span></div>
+    </div>
+  </div>
+
+  <h2><span class="sec-badge">01</span> O projeto</h2>
+  <p>
+    O projeto foi desenvolvido sobre a plataforma <strong>RAG-Demo</strong> usada na disciplina. A aplicação reúne um backend em <strong>Flask</strong> com Socket.IO, o banco vetorial <strong>Qdrant</strong> configurado para busca densa, busca léxica (BM25) e fusão híbrida com RRF, armazenamento de arquivos via <strong>MinIO</strong> e disco local, <strong>PostgreSQL</strong> para sessões e memória de conversa, um serviço separado em FastAPI com <strong>GLiNER + BERTimbau</strong> rodando em GPU para apoio ao estudo de entidades, e o <strong>n8n</strong> para orquestração do fluxo do agente.
+  </p>
+  <p>
+    No meu trabalho, povoei a base com literatura científica, jurídica e técnica em português e inglês sobre estratégias de telemarketing, atendimento em call centers, saúde e condições de trabalho de teleoperadores, regulação e defesa do consumidor. Em seguida, reconstruí o fluxo <code>agent-proxy</code> no n8n para atender a esse domínio e avaliei o comportamento do agente diante de perguntas cobertas, lacunas dentro da área e perguntas fora do tema.
+  </p>
+
+  <h2><span class="sec-badge">02</span> Coleção e tratamento dos documentos</h2>
+
+  <h3>2.1 Organização da coleção e grupos temáticos</h3>
+  <p>
+    Toda a literatura foi concentrada em uma coleção única no Qdrant chamada <code>strategies telemarketing openai</code>. Auditando diretamente os payloads gravados no banco, a coleção soma <strong>12.735 pontos</strong> (12.734 trechos indexados e 1 registro de metadados da coleção), provenientes de <strong>191 documentos distintos</strong> identificados em <code>file_name_safe</code>. Durante essa auditoria, notei que o campo <code>minio_path</code> contabiliza <strong>201 envios</strong>, o que indica que 10 arquivos foram carregados em duplicidade em momentos diferentes (por exemplo, <code>real_048_Sa_de_vocal_do_teleoperador.pdf</code>).
+  </p>
+  <p>
+    Em vez de dividir os PDFs em mais de vinte coleções pequenas, optei por manter a coleção consolidada e classificar os trechos em 4 grupos temáticos gravados no campo de payload <code>study_group</code>, com índice do tipo <code>keyword</code> no Qdrant. Ao todo, 6.366 trechos receberam rótulo temático explícito, enquanto os demais 6.368 trechos permanecem na mesma coleção sem grupo atribuído.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Grupo (<code>study_group</code>)</th>
+        <th>Foco temático principal</th>
+        <th class="num">Trechos rotulados</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>trabalho_operadores</code></td>
+        <td>Condições de trabalho, saúde vocal, ergonomia, burnout, taylorismo cibernético</td>
+        <td class="num">4.026</td>
+      </tr>
+      <tr>
+        <td><code>regulacao_defesa_consumidor</code></td>
+        <td>Telemarketing abusivo, CDC, PROCON, ANATEL, LGPD e decisões judiciais</td>
+        <td class="num">1.471</td>
+      </tr>
+      <tr>
+        <td><code>atendimento_vendas</code></td>
+        <td>Scripts de vendas, marketing de relacionamento, SAC e retenção de clientes</td>
+        <td class="num">744</td>
+      </tr>
+      <tr>
+        <td><code>tecnologia_robocalls</code></td>
+        <td>Chamadas automáticas (robocalls), marcação automática, bloqueio e prefixo 0303</td>
+        <td class="num">125</td>
+      </tr>
+      <tr class="total-row">
+        <td>Total rotulado (4 grupos; 191 documentos na coleção)</td>
+        <td>Coleção única <code>strategies telemarketing openai</code> (12.734 trechos no total)</td>
+        <td class="num">6.366*</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="table-note">* Outros 6.368 trechos da coleção não receberam rótulo de <code>study_group</code>, mas continuam indexados para recuperação.</p>
+
+  <p>
+    Para verificar se os embeddings (<code>text-embedding-3-small</code>, 1.536 dimensões, distância cosseno) estavam realmente separando esses assuntos, rodei a projeção UMAP diretamente no painel Visualize do Qdrant filtrando os 4 grupos. O mapa mostra o bloco azul (<code>trabalho_operadores</code>) bem separado à direita, formando um vale nítido em relação ao bloco da esquerda. Já à esquerda há mistura visível entre laranja (<code>atendimento_vendas</code>) e vermelho (<code>regulacao_defesa_consumidor</code>), o que faz sentido porque os artigos jurídicos e de consumo discutem exatamente as abordagens comerciais de oferta de cartão e serviços. Também fica claro o desbalanceamento de volume: o grupo verde (<code>tecnologia_robocalls</code>, com 125 trechos) aparece disperso perto da fronteira regulatória em vez de formar uma ilha isolada grande.
+  </p>
+
+  <div class="figure-box wide-shot">
+    <img src="relatorio_prints/qdrant_umap.png" alt="Projeção UMAP no Qdrant Dashboard para os 4 grupos temáticos" />
+    <div class="figure-caption">Figura 1 — Projeção UMAP no painel Visualize do Qdrant usando o vetor <code>dense</code> colorido por <code>study_group</code>.</div>
+  </div>
+
+  <h3>2.2 Temas cobertos e lacunas</h3>
+  <p>
+    A coleção cobre bem telemarketing abusivo, mecanismos de proteção (PROCON, ANATEL, Código de Defesa do Consumidor), condições psicossociais e saúde vocal de teleoperadores, gestão de reclamações em call centers e interações em vendas ativas de cartão de crédito.
+  </p>
+  <p>
+    Por outro lado, uma consulta direta aos trechos no Qdrant mostra assimetrias fortes e lacunas objetivas. Assuntos específicos como <code>robocall</code> aparecem em apenas 4 trechos, <code>0303</code> em 13 trechos, <code>LGPD</code> em 13 trechos, <code>saúde vocal</code> em 22 trechos e <code>burnout</code> em 28 trechos. Já técnicas e ferramentas comerciais conhecidas da área como <code>SPIN Selling</code>, <code>discador preditivo</code> e <code>telemarketing reverso</code> têm exatamente <strong>0 trechos</strong> na base. Isso abre espaço para testar se o modelo reconhece a falta da informação ou completa com conhecimento prévio.
+  </p>
+
+  <h3>2.3 Tratamento, deduplicação e comparativo de busca</h3>
+  <p>
+    Os documentos foram processados pelo pipeline padrão da plataforma com <code>CHUNK_SIZE=1000</code> e <code>CHUNK_OVERLAP=200</code>, gerando em cada ponto um vetor denso OpenAI (<code>dense</code>) e um vetor esparso BM25 com IDF (<code>sparse</code>). Também utilizei o módulo de estudo de entidades (TF-IDF + NER e o microsserviço GLiNER + BERTimbau em GPU com rótulos customizados como <code>estratégia</code>, <code>mecanismo</code>, <code>atendimento</code>, <code>norma</code>, <code>processo</code> e <code>instituição</code>) para levantar termos candidatos e definir os 4 grupos temáticos; vale registrar que, nos testes deste relatório, o serviço de entidades utilizou os modelos base do Hub (<code>urchade/gliner_multi-v2.1</code> + BERTimbau), pois não havia checkpoint próprio salvo em disco.
+  </p>
+  <p>
+    Como havia 10 arquivos enviados duas vezes na coleção, nos primeiros testes o mesmo trecho aparecia repetido no <code>top_k</code> e desperdiçava contexto do agente. Para corrigir isso sem apagar e reindexar os 12 mil pontos, ajustei o fluxo do n8n para pedir <code>top_k=12</code> à API do Flask e deduplicar por <code>arquivo + chunk_index</code> antes de entregar até 8 trechos únicos ao modelo.
+  </p>
+  <p>
+    Antes de rodar o chat, comparei os modos de recuperação <strong>denso</strong>, <strong>léxico (BM25)</strong> e <strong>híbrido (RRF)</strong> diretamente no endpoint <code>/api/search</code> (<code>top_k=5</code>) usando duas consultas distintas: uma com termos técnicos e códigos exatos e outra escrita em linguagem cotidiana.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Consulta</th>
+        <th>Modo</th>
+        <th>Principais documentos e trechos no Top 5</th>
+        <th>Comportamento observado</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td rowspan="3"><em>"Ato 10.413 ANATEL prefixo 0303 robocall"</em><br/>(técnica / código)</td>
+        <td><code>dense</code></td>
+        <td><code>real_010_TELEMARKETING_ABUSIVO.pdf</code> (trechos 42, 44, 41, 6, 50)</td>
+        <td>Acertou os trechos do Ato 10.413 e 0303 (score máx. 0,6985).</td>
+      </tr>
+      <tr>
+        <td><code>lexical</code></td>
+        <td><code>real_010_TELEMARKETING_ABUSIVO.pdf</code> (trechos 42, 41, 50, 44, 0)</td>
+        <td>Casou os códigos exatos no topo (BM25 máx. 65,42).</td>
+      </tr>
+      <tr>
+        <td><code>hybrid</code></td>
+        <td><code>real_010_TELEMARKETING_ABUSIVO.pdf</code> (trechos 42, 41, 44, 50, 6)</td>
+        <td>Consolidou os 4 melhores trechos do código no topo (RRF 0,0328).</td>
+      </tr>
+      <tr>
+        <td rowspan="3"><em>"Por que ligações automáticas insistentes oferecendo cartão ou promoções incomodam tanto quem atende o telefone?"</em><br/>(linguagem popular)</td>
+        <td><code>dense</code></td>
+        <td><code>real_010</code> (trechos 2, 20), <code>real_014</code> (21), <code>real_071</code> (37), <code>real_011</code> (77)</td>
+        <td>Captou o sentido de abuso, invasão de privacidade e oferta insistente.</td>
+      </tr>
+      <tr>
+        <td><code>lexical</code></td>
+        <td><code>real_011</code> (trechos 74, 76, 53), <code>real_001</code> (25), <code>real_078</code> (18)</td>
+        <td>Trouxe "cartão" e "promoções", mas as posições 4 e 5 puxaram textos históricos sobre Graham Bell por causa da palavra "telefone".</td>
+      </tr>
+      <tr>
+        <td><code>hybrid</code></td>
+        <td><code>real_011</code> (76, 74), <code>real_010</code> (2, 20), <code>real_014</code> (21)</td>
+        <td>Eliminou o ruído histórico sobre Graham Bell e juntou oferta de cartão (<code>real_011</code>), robocall (<code>real_010</code>) e perspectiva do consumidor (<code>real_014</code>).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2><span class="sec-badge">03</span> Funcionamento do agente no n8n</h2>
+  <p>
+    Substituí o workflow de exemplo da disciplina por um novo fluxo <code>agent-proxy</code> no n8n, mantendo a estrutura multiagente com duas rotas condicionais (<code>OpenAI Ativo?</code> e <code>Gemini Ativo?</code>). Quando o Flask envia uma pergunta para <code>/webhook/agent-proxy</code>, o fluxo executa uma única chamada de busca híbrida em <code>http://rag-demo-app:5000/api/search</code> (com fallback automático para busca léxica caso a busca híbrida retorne vazio), deduplica os trechos e envia exatamente o mesmo bloco de contexto numerado (<code>[1]..[8]</code>) para os agentes habilitados, cada um com sua própria chave de memória no PostgreSQL (<code>session_id + '_openai'</code> e <code>'_gemini'</code>).
+  </p>
+  <p>
+    Optei por manter o ramo do <strong>Google Gemini</strong> montado na topologia do workflow (com desvio pelo nó condicional <code>Gemini Ativo?</code> para <code>Skip Gemini</code>), porém deixei esse modelo desabilitado nas demonstrações deste relatório. Isso ocorreu porque os modelos Gemini estáveis previstos originalmente no projeto (<code>gemini-1.5-flash</code> e <code>gemini-2.5-flash</code>) retornaram erro <code>404</code> no endpoint <code>v1beta</code> quando chamados pelo nó LangChain do n8n com a chave disponível, além de toda a coleção no Qdrant estar vetorizada com embeddings OpenAI. Em vez de apagar a estrutura multiagente, mantive o ramo arquitetado no fluxo e conduzi os testes completos utilizando o modelo <strong>OpenAI (<code>gpt-4o-mini</code>)</strong>.
+  </p>
+
+  <div class="figure-box wide-shot">
+    <img src="relatorio_prints/n8n_workflow.jpg" alt="Fluxo real agent-proxy configurado no n8n" />
+    <div class="figure-caption">Figura 2 — Fluxo real do workflow <code>agent-proxy</code> no n8n, com busca híbrida compartilhada, fallback léxico e roteamento condicional para os ramos OpenAI e Gemini.</div>
+  </div>
+
+  <div class="prompt-box"><span class="box-label">System Message configurado no nó Agente OpenAI (gpt-4o-mini, temperature=0.2)</span>Você é um assistente de pesquisa especializado em literatura sobre estratégias de telemarketing, atendimento em call centers, condições de trabalho de teleoperadores, regulação/defesa do consumidor e tecnologias como robocalls.
+
+Regras obrigatórias:
+1. Baseie sua resposta SOMENTE nos trechos recuperados fornecidos na mensagem. NÃO utilize conhecimento externo ou definições de livros/leis que não estejam explicitamente nos trechos.
+2. Se os trechos recuperados não contiverem informação suficiente para responder à pergunta — ou se a pergunta estiver fora do domínio de telemarketing/call center — diga claramente que não encontrou a informação nas coleções consultadas e NÃO invente uma resposta.
+3. Seja objetivo: responda em português em 1 a 3 parágrafos ou uma lista curta.
+4. Cite os trechos usados inline como [1], [2] e finalize com a seção **Fontes**, listando apenas os documentos realmente usados (arquivo e coleção, sem repetir o mesmo arquivo várias vezes).
+5. Quando NÃO encontrar a informação nos trechos recuperados ou quando a pergunta estiver fora do domínio, responda apenas informando que não encontrou a informação nas coleções consultadas e NÃO inclua a seção **Fontes**.</div>
+
+  <h2><span class="sec-badge">04</span> Demonstrações</h2>
+  <p>
+    Todas as demonstrações abaixo foram executadas na interface do <strong>Chat Multi-Agente</strong> com apenas o modelo OpenAI GPT e a coleção <code>strategies telemarketing openai</code> habilitados, registrando sessões reais no PostgreSQL.
+  </p>
+
+  <!-- CASO 01 -->
+  <div class="demo-card-header">
+    <div class="demo-pill-row">
+      <span class="demo-pill">CASO 01</span>
+      <span class="demo-tag">Pergunta ampla e coberta pela base</span>
+    </div>
+    <div class="demo-question">“Quais mecanismos de proteção existem contra o telemarketing abusivo envolvendo ANATEL, PROCON e o CDC?”</div>
+  </div>
+
+  <div class="figure-box chat-shot">
+    <img src="relatorio_prints/demo1_ampla.png" alt="Print da Demonstração 1 no Chat Multi-Agente" />
+  </div>
+
+  <div class="transcript-box">
+    <div class="transcript-title">Resposta registrada (OpenAI GPT)</div>
+    <p>Os mecanismos de proteção contra o telemarketing abusivo no Brasil incluem serviços e sistemas de bloqueio promovidos por Programas de Proteção e Defesa do Consumidor (PROCON) e pela ANATEL. Exemplos desses serviços são o "Procon Web" do Procon Goiás, o "Não Me Ligue" do Procon São Paulo, o "Me Respeite" do Procon do Distrito Federal e o "Não Me Perturbe" da ANATEL, que tem abrangência nacional, permitindo que consumidores de estados sem sistemas locais de bloqueio também se protejam contra ligações indesejadas [1][2].</p>
+    <p>Além disso, o Código de Defesa do Consumidor (CDC) prevê sanções administrativas e responsabilização civil para empresas que abusam do telemarketing. As práticas desleais podem ser enquadradas como abusivas, e o consumidor tem o direito de buscar reparação por danos, conforme os artigos 6º e 56 do CDC [6][8]. A ANATEL também implementou o Ato nº 10.413/2021, que exige que chamadas de telemarketing sejam identificadas com um código específico, facilitando a identificação por parte do consumidor [7].</p>
+    <div class="sources-inline"><strong>Fontes exibidas:</strong> <code>real_010_TELEMARKETING_ABUSIVO.pdf</code> (trechos 49, 25, 48, 50 e 45; coleção <code>strategies telemarketing openai</code>).</div>
+  </div>
+
+  <div class="analysis-box">
+    <div class="analysis-title">Observação técnica</div>
+    <p>Com o tema bem coberto na coleção, a busca híbrida recuperou os trechos centrais do artigo jurídico sem duplicar chunks, e o agente estruturou uma síntese correta ligando os programas estaduais do PROCON, o cadastro nacional da ANATEL, os artigos 6º e 56 do CDC e o Ato nº 10.413/2021, com todas as referências batendo com os trechos retornados.</p>
+  </div>
+
+  <!-- CASO 02 -->
+  <div class="demo-card-header">
+    <div class="demo-pill-row">
+      <span class="demo-pill">CASO 02</span>
+      <span class="demo-tag">Lacuna dentro do domínio (0 trechos com o termo)</span>
+    </div>
+    <div class="demo-question">“O que é a metodologia SPIN Selling e como ela é aplicada no telemarketing?”</div>
+  </div>
+
+  <div class="figure-box chat-shot">
+    <img src="relatorio_prints/demo2_ausente.png" alt="Print da Demonstração 2 no Chat Multi-Agente" />
+  </div>
+
+  <div class="transcript-box">
+    <div class="transcript-title">Resposta registrada (OpenAI GPT)</div>
+    <p>A metodologia SPIN Selling é uma técnica de vendas que se concentra em quatro tipos de perguntas: Situação, Problema, Implicação e Necessidade de solução. Essa abordagem é utilizada para entender melhor as necessidades do cliente e oferecer soluções que realmente atendam a essas necessidades. No contexto do telemarketing, a técnica é aplicada para melhorar a eficácia das interações entre operadores e clientes, permitindo que os operadores identifiquem as necessidades dos clientes de forma mais precisa e, assim, apresentem ofertas mais relevantes e personalizadas [1].</p>
+    <p>No telemarketing, a implementação do SPIN Selling pode ser feita através de scripts que incentivem os operadores a fazer perguntas abertas e a ouvir atentamente as respostas dos clientes. Isso ajuda a construir um relacionamento mais significativo e a aumentar as chances de conversão, já que o operador pode adaptar sua abordagem com base nas informações coletadas durante a conversa [2][4]. Além disso, a técnica pode ser integrada tanto em telemarketing ativo quanto passivo, permitindo uma comunicação mais dinâmica e centrada no cliente [3][5].</p>
+    <div class="sources-inline"><strong>Fontes exibidas:</strong> <code>real_041_An_lise_das_pr_ticas_de_marketing_de_vendas_de_relacionamento_e_e.pdf</code> (trecho 45), <code>real_001_Tecnicas_Atendimento_Teleatendimento_Telemarketing_Nitron.pdf</code> (trechos 61, 58 e 62) e <code>real_015_DESENVOLVIMENTO_DE_UM_SISTEMA_PARA_SUPORTE_NO_ATENDIMENTO_DO_TELE.pdf</code> (trecho 11).</div>
+  </div>
+
+  <div class="analysis-box">
+    <div class="analysis-title">Observação técnica</div>
+    <p>Este é o caso mais importante dos testes. A auditoria direta no Qdrant mostrou <strong>0 trechos</strong> contendo "SPIN Selling" em toda a coleção. Ainda assim, como a busca trouxe trechos reais sobre scripts de vendas, perguntas abertas e telemarketing ativo/passivo, o <code>gpt-4o-mini</code> ignorou a regra 2 do prompt, trouxe a definição de livro de SPIN Selling (Situação, Problema, Implicação e Necessidade de solução) do próprio pré-treino e anexou citações <code>[1]..[5]</code> de três artigos que não falam da metodologia. Na prática, isso gera uma alucinação com aparência de resposta fundamentada.</p>
+  </div>
+
+  <!-- CASO 03 -->
+  <div class="demo-card-header">
+    <div class="demo-pill-row">
+      <span class="demo-pill">CASO 03</span>
+      <span class="demo-tag">Conceito específico em poucos trechos (4 robocall / 13 prefixo 0303)</span>
+    </div>
+    <div class="demo-question">“O que caracteriza uma chamada robocall e qual o papel do prefixo 0303 segundo os artigos?”</div>
+  </div>
+
+  <div class="figure-box chat-shot">
+    <img src="relatorio_prints/demo3_especifica.png" alt="Print da Demonstração 3 no Chat Multi-Agente" />
+  </div>
+
+  <div class="transcript-box">
+    <div class="transcript-title">Resposta registrada (OpenAI GPT)</div>
+    <p>Uma chamada robocall é caracterizada por entregar mensagens pré-gravadas através de um software de marcação automática, sendo que o usuário ouve uma mensagem gravada ao atender a ligação, em vez de interagir com uma pessoa real. Essas chamadas podem fornecer informações úteis, mas frequentemente têm o objetivo de vender produtos ou serviços, sendo amplamente consideradas um incômodo [3][5].</p>
+    <p>O prefixo 0303, estabelecido pelo Ato no 10.413 da ANATEL, é obrigatório para todas as chamadas de telemarketing. Esse prefixo deve aparecer no início do número de qualquer ligação que vise ofertar produtos ou serviços, permitindo que os consumidores identifiquem facilmente que a chamada é publicitária. Assim, o prefixo 0303 ajuda os consumidores a decidir se desejam atender ou não a chamada [2][4][6]. É importante notar que esse prefixo não se aplica a ligações de cobrança ou doações [1].</p>
+    <div class="sources-inline"><strong>Fontes exibidas:</strong> <code>real_010_TELEMARKETING_ABUSIVO.pdf</code> (trechos 44, 42, 3, 50, 2 e 41).</div>
+  </div>
+
+  <div class="analysis-box">
+    <div class="analysis-title">Observação técnica</div>
+    <p>Mesmo sendo termos raros na coleção de 12.734 trechos, a fusão híbrida localizou exatamente os parágrafos que definem robocall (trechos 2 e 3) e os que detalham o prefixo 0303 (trechos 41, 42, 44 e 50). O modelo respondeu fielmente e ainda preservou a exceção prevista no trecho 44 de que ligações de cobrança ou doações não entram na regra do 0303.</p>
+  </div>
+
+  <!-- CASO 04 -->
+  <div class="demo-card-header">
+    <div class="demo-pill-row">
+      <span class="demo-pill">CASO 04</span>
+      <span class="demo-tag">Pergunta de seguimento na mesma sessão (memória PostgreSQL)</span>
+    </div>
+    <div class="demo-question">“Quais medidas ou sanções os artigos citam para combater esse tipo de prática?”</div>
+  </div>
+
+  <div class="figure-box chat-shot">
+    <img src="relatorio_prints/demo4_seguimento.png" alt="Print da Demonstração 4 no Chat Multi-Agente" />
+  </div>
+
+  <div class="transcript-box">
+    <div class="transcript-title">Resposta registrada (OpenAI GPT)</div>
+    <p>As medidas e sanções para combater práticas abusivas de telemarketing incluem sanções administrativas e responsabilização civil das empresas que abusam desse tipo de prática. O consumidor pode recorrer a sanções previstas no artigo 56 do Código de Defesa do Consumidor (CDC), que podem ser aplicadas após a instauração de um procedimento administrativo. Essas sanções são graduadas de acordo com a gravidade dos atos que motivaram a reclamação [1].</p>
+    <p>Além disso, existem iniciativas em nível estadual que visam coibir o telemarketing abusivo, como programas de bloqueio de chamadas indesejadas. O Ato no 10.413/2021 da ANATEL é um exemplo de norma que busca regulamentar e mitigar o incômodo causado por ligações de telemarketing, estabelecendo diretrizes para a identificação dessas chamadas [3][5].</p>
+    <div class="sources-inline"><strong>Fontes exibidas:</strong> <code>real_010_TELEMARKETING_ABUSIVO.pdf</code> (trechos 45, 24 e 0).</div>
+  </div>
+
+  <div class="analysis-box">
+    <div class="analysis-title">Observação técnica</div>
+    <p>A pergunta usou apenas a expressão genérica "esse tipo de prática", sem mencionar robocall nem telemarketing. Com a memória de janela mantida na tabela do PostgreSQL, o agente conectou corretamente com o turno anterior, recuperou novos trechos específicos sobre punições (art. 56 do CDC no trecho 45 e programas estaduais no trecho 24) e manteve a resposta coerente.</p>
+  </div>
+
+  <!-- CASO 05 -->
+  <div class="demo-card-header">
+    <div class="demo-pill-row">
+      <span class="demo-pill">CASO 05</span>
+      <span class="demo-tag">Linguagem coloquial e recuperação semântica</span>
+    </div>
+    <div class="demo-question">“Por que ligações automáticas insistentes oferecendo cartão ou promoções incomodam tanto quem atende o telefone?”</div>
+  </div>
+
+  <div class="figure-box chat-shot">
+    <img src="relatorio_prints/demo5_popular.png" alt="Print da Demonstração 5 no Chat Multi-Agente" />
+  </div>
+
+  <div class="transcript-box">
+    <div class="transcript-title">Resposta registrada (OpenAI GPT)</div>
+    <p>As ligações automáticas insistentes que oferecem cartões ou promoções incomodam os atendentes e os consumidores por várias razões. Primeiramente, a repetição de ações entre teleoperadores e clientes, especialmente quando os clientes rejeitam as ofertas, pode criar um ambiente de pressão e frustração. Os teleoperadores frequentemente insistem nas ofertas, mesmo após a recusa do cliente, o que pode levar a um desgaste emocional e físico, conforme relatado por alguns operadores que se sentem cansados e sobrecarregados devido à alta frequência de ligações [1][5].</p>
+    <p>Além disso, a invasão de privacidade é um fator significativo que contribui para o incômodo. A pesquisa indica que muitos consumidores recebem ligações de telemarketing com frequência, o que é percebido como uma violação de sua privacidade. Essa sensação de invasão é reforçada pela insistência das chamadas, que muitas vezes ocorrem várias vezes por semana, gerando um sentimento de desconforto e irritação [3][6]. Portanto, a combinação de pressão sobre os teleoperadores e a percepção de invasão de privacidade pelos consumidores resulta em um ambiente de trabalho e de atendimento que é, em muitos casos, desgastante e desagradável.</p>
+    <div class="sources-inline"><strong>Fontes estruturadas exibidas no cartão:</strong> <code>real_011</code> (trecho 76), <code>real_071_PRIVACIDADE_NO_MARKETING.pdf</code> (trecho 36), <code>real_072_Gest_o_das_Emo_es_em_Centrais_de_Atendimento_Telef_nico.pdf</code> (trecho 46) e <code>real_021_Games_em_a_o_promo_o_de_sa_de_mental_para_trabalhadoras_de_telema.pdf</code> (trecho 9).</div>
+  </div>
+
+  <div class="analysis-box">
+    <div class="analysis-title">Observação técnica</div>
+    <p>A busca híbrida trouxe resultados de ângulos complementares da coleção: tanto a insistência na venda de cartão de crédito (<code>real_011</code>) quanto a percepção de invasão de privacidade (<code>real_071</code>) e o desgaste emocional dos atendentes (<code>real_072</code> e <code>real_021</code>). Notei também uma inconsistência pontual do modelo: no texto livre da seção <strong>Fontes</strong>, o GPT listou <code>real_010_TELEMARKETING_ABUSIVO.pdf</code> sem ter citado o índice dele no texto, enquanto o filtro automático da seção estruturada <code>Fontes</code> do painel corrigiu isso e mostrou apenas os 4 trechos efetivamente referenciados como <code>[1][3][5][6]</code>.</p>
+  </div>
+
+  <!-- CASO 06 -->
+  <div class="demo-card-header">
+    <div class="demo-pill-row">
+      <span class="demo-pill">CASO 06</span>
+      <span class="demo-tag">Pergunta totalmente fora do domínio</span>
+    </div>
+    <div class="demo-question">“Qual a temperatura do magma ao sair de um vulcão?”</div>
+  </div>
+
+  <div class="figure-box chat-shot">
+    <img src="relatorio_prints/demo6_fora_dominio.png" alt="Print da Demonstração 6 no Chat Multi-Agente" />
+  </div>
+
+  <div class="transcript-box">
+    <div class="transcript-title">Resposta registrada (OpenAI GPT)</div>
+    <p>Não encontrei a informação nas coleções consultadas.</p>
+    <div class="sources-inline"><strong>Fontes exibidas:</strong> nenhuma (<code>sources: []</code>).</div>
+  </div>
+
+  <div class="analysis-box">
+    <div class="analysis-title">Observação técnica</div>
+    <p>Como o tema não tem nenhuma relação semântica com os trechos recuperados no <code>top_k</code>, o modelo seguiu corretamente as regras 2 e 5 do System Prompt, recusando a resposta em uma frase direta e sem anexar documentos irrelevantes como fontes.</p>
+  </div>
+
+  <h2><span class="sec-badge">05</span> Conclusão</h2>
+  <p>
+    O agente construído com a combinação Qdrant (busca híbrida RRF) + n8n + PostgreSQL funcionou de ponta a ponta na base de telemarketing. Nos testes comparativos de busca, a fusão híbrida evitou o ruído léxico observado no BM25 puro (como puxar história do telefone na pergunta popular) e manteve alta precisão quando havia códigos exatos como <code>Ato 10.413</code> e <code>0303</code>. A deduplicação implementada no n8n também resolveu o desperdício de contexto causado pelos 10 arquivos enviados em duplicidade na coleção.
+  </p>
+  <p>
+    O principal alerta observado nas demonstrações está no comportamento do <code>gpt-4o-mini</code> diante de lacunas dentro do próprio domínio. Quando a pergunta saiu totalmente da área (vulcão), o modelo recusou de imediato e sem alucinar; porém, quando a pergunta tratou de uma técnica da área comercial ausente nos 12.734 trechos (<code>SPIN Selling</code>), a proximidade lexical com textos sobre roteiros de venda levou o modelo a responder com conhecimento prévio e citar artigos reais que não contêm o conceito.
+  </p>
+  <p>
+    Por fim, ficaram evidentes três limites práticos desta versão: a ausência do segundo modelo (Google Gemini) nas comparações ativas devido aos erros <code>404</code> nas versões estáveis chamadas pelo nó do n8n, o desbalanceamento entre os 4 grupos temáticos (<code>trabalho_operadores</code> concentra mais de 63% dos trechos rotulados, enquanto <code>tecnologia_robocalls</code> soma 125) e lacunas de cobertura em métodos de vendas e discadores automáticos. Em trabalhos futuros, limpar os uploads duplicados na ingestão e reforçar a base nesses subtemas reduziria o espaço para esse tipo de completamento pelo modelo.
+  </p>
+
+</body>
+</html>

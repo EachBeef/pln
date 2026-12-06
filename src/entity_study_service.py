@@ -220,7 +220,9 @@ def analyze_chunks(
 
     entities_by_label = {label: [] for label in LABEL_GROUPS}
     for entity in ranked:
-        label = entity["label"] if entity["label"] in entities_by_label else "MISC"
+        label = entity["label"]
+        # Rótulos abertos do GLiNER (GLINER_LABELS) ganham grupo próprio em vez de cair em MISC.
+        entities_by_label.setdefault(label, [])
         if len(entities_by_label[label]) < top_n:
             entities_by_label[label].append(entity)
 

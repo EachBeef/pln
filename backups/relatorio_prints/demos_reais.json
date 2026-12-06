@@ -1,0 +1,225 @@
+{
+  "session_ids": {
+    "demo1": "6215b83b-0b29-4bbd-99ce-96c1b25827f6",
+    "demo2": "4d515b20-832b-433d-8f37-ab15a7accdec",
+    "demo3_4": "261e7f04-30ef-4d0a-8c38-92ef363d7d22",
+    "demo5": "0929cd6b-a690-4746-980b-bca9345a75a9",
+    "demo6": "1942602d-5d14-4449-b461-fab183b646b3"
+  },
+  "demos": [
+    {
+      "demo_id": "demo1_ampla",
+      "session_key": "demo1",
+      "session_id": "6215b83b-0b29-4bbd-99ce-96c1b25827f6",
+      "question": "Quais mecanismos de proteção existem contra o telemarketing abusivo envolvendo ANATEL, PROCON e o CDC?",
+      "openai_response": "Os mecanismos de proteção contra o telemarketing abusivo no Brasil incluem serviços e sistemas de bloqueio promovidos por Programas de Proteção e Defesa do Consumidor (PROCON) e pela ANATEL. Exemplos desses serviços são o \"Procon Web\" do Procon Goiás, o \"Não Me Ligue\" do Procon São Paulo, o \"Me Respeite\" do Procon do Distrito Federal e o \"Não Me Perturbe\" da ANATEL, que tem abrangência nacional, permitindo que consumidores de estados sem sistemas locais de bloqueio também se protejam contra ligações indesejadas [1][2].\n\nAlém disso, o Código de Defesa do Consumidor (CDC) prevê sanções administrativas e responsabilização civil para empresas que abusam do telemarketing. As práticas desleais podem ser enquadradas como abusivas, e o consumidor tem o direito de buscar reparação por danos, conforme os artigos 6º e 56 do CDC [6][8]. A ANATEL também implementou o Ato nº 10.413/2021, que exige que chamadas de telemarketing sejam identificadas com um código específico, facilitando a identificação por parte do consumidor [7].\n\n**Fontes**\n- real_010_TELEMARKETING_ABUSIVO.pdf | Coleção: strategies telemarketing openai",
+      "sources": [
+        {
+          "arquivo": "real_010_TELEMARKETING_ABUSIVO.pdf",
+          "chunk_id": "strategies telemarketing openai_chunk_1792290361605",
+          "chunk_index": 49,
+          "collection": "strategies telemarketing openai",
+          "ref": 1
+        },
+        {
+          "arquivo": "real_010_TELEMARKETING_ABUSIVO.pdf",
+          "chunk_id": "strategies telemarketing openai_chunk_1792290361581",
+          "chunk_index": 25,
+          "collection": "strategies telemarketing openai",
+          "ref": 2
+        },
+        {
+          "arquivo": "real_010_TELEMARKETING_ABUSIVO.pdf",
+          "chunk_id": "strategies telemarketing openai_chunk_1792290361604",
+          "chunk_index": 48,
+          "collection": "strategies telemarketing openai",
+          "ref": 6
+        },
+        {
+          "arquivo": "real_010_TELEMARKETING_ABUSIVO.pdf",
+          "chunk_id": "strategies telemarketing openai_chunk_1792290361606",
+          "chunk_index": 50,
+          "collection": "strategies telemarketing openai",
+          "ref": 7
+        },
+        {
+          "arquivo": "real_010_TELEMARKETING_ABUSIVO.pdf",
+          "chunk_id": "strategies telemarketing openai_chunk_1792290361601",
+          "chunk_index": 45,
+          "collection": "strategies telemarketing openai",
+          "ref": 8
+        }
+      ]
+    },
+    {
+      "demo_id": "demo2_ausente",
+      "session_key": "demo2",
+      "session_id": "4d515b20-832b-433d-8f37-ab15a7accdec",
+      "question": "O que é a metodologia SPIN Selling e como ela é aplicada no telemarketing?",
+      "openai_response": "A metodologia SPIN Selling é uma técnica de vendas que se concentra em quatro tipos de perguntas: Situação, Problema, Implicação e Necessidade de solução. Essa abordagem é utilizada para entender melhor as necessidades do cliente e oferecer soluções que realmente atendam a essas necessidades. No contexto do telemarketing, a técnica é aplicada para melhorar a eficácia das interações entre operadores e clientes, permitindo que os operadores identifiquem as necessidades dos clientes de forma mais precisa e, assim, apresentem ofertas mais relevantes e personalizadas [1].\n\nNo telemarketing, a implementação do SPIN Selling pode ser feita através de scripts que incentivem os operadores a fazer perguntas abertas e a ouvir atentamente as respostas dos clientes. Isso ajuda a construir um relacionamento mais significativo e a aumentar as chances de conversão, já que o operador pode adaptar sua abordagem com base nas informações coletadas durante a conversa [2][4]. Além disso, a técnica pode ser integrada tanto em telemarketing ativo quanto passivo, permitindo uma comunicação mais dinâmica e centrada no cliente [3][5].\n\n**Fontes**\n- real_041_An_lise_das_pr_ticas_de_marketing_de_vendas_de_relacionamento_e_e.pdf | strategies telemarketing openai\n- real_001_Tecnicas_Atendimento_Teleatendimento_Telemarketing_Nitron.pdf | strategies telemarketing openai\n- real_015_DESENVOLVIMENTO_DE_UM_SISTEMA_PARA_SUPORTE_NO_ATENDIMENTO_DO_TELE.pdf | strategies telemarketing openai",
+      "sources": [
+        {
+          "arquivo": "real_041_An_lise_das_pr_ticas_de_marketing_de_vendas_de_relacionamento_e_e.pdf",
+          "chunk_id": "strategies telemarketing openai_chunk_1792293590977",
+          "chunk_index": 45,
+          "collection": "strategies telemarketing openai",
+          "ref": 1
+        },
+        {
+          "arquivo": "real_001_Tecnicas_Atendimento_Teleatendimento_Telemarketing_Nitron.pdf",
+          "chunk_id": "strategies telemarketing openai_chunk_1792292414608",
+          "chunk_index": 61,
+          "collection": "strategies telemarketing openai",
+          "ref": 2
+        },
+        {
+          "arquivo": "real_015_DESENVOLVIMENTO_DE_UM_SISTEMA_PARA_SUPORTE_NO_ATENDIMENTO_DO_TELE.pdf",
+          "chunk_id": "strategies telemarketing openai_chunk_1792338269368",
+          "chunk_index": 11,
+          "collection": "strategies telemarketing openai",
+          "ref": 3
+        },
+        {
+          "arquivo": "real_001_Tecnicas_Atendimento_Teleatendimento_Telemarketing_Nitron.pdf",
+          "chunk_id": "strategies telemarketing openai_chunk_1792292414605",
+          "chunk_index": 58,
+          "collection": "strategies telemarketing openai",
+          "ref": 4
+        },
+        {
+          "arquivo": "real_001_Tecnicas_Atendimento_Teleatendimento_Telemarketing_Nitron.pdf",
+          "chunk_id": "strategies telemarketing openai_chunk_1792292414609",
+          "chunk_index": 62,
+          "collection": "strategies telemarketing openai",
+          "ref": 5
+        }
+      ]
+    },
+    {
+      "demo_id": "demo3_especifica",
+      "session_key": "demo3_4",
+      "session_id": "261e7f04-30ef-4d0a-8c38-92ef363d7d22",
+      "question": "O que caracteriza uma chamada robocall e qual o papel do prefixo 0303 segundo os artigos?",
+      "openai_response": "Uma chamada robocall é caracterizada por entregar mensagens pré-gravadas através de um software de marcação automática, sendo que o usuário ouve uma mensagem gravada ao atender a ligação, em vez de interagir com uma pessoa real. Essas chamadas podem fornecer informações úteis, mas frequentemente têm o objetivo de vender produtos ou serviços, sendo amplamente consideradas um incômodo [3][5].\n\nO prefixo 0303, estabelecido pelo Ato no 10.413 da ANATEL, é obrigatório para todas as chamadas de telemarketing. Esse prefixo deve aparecer no início do número de qualquer ligação que vise ofertar produtos ou serviços, permitindo que os consumidores identifiquem facilmente que a chamada é publicitária. Assim, o prefixo 0303 ajuda os consumidores a decidir se desejam atender ou não a chamada [2][4][6]. É importante notar que esse prefixo não se aplica a ligações de cobrança ou doações [1]. \n\n**Fontes**\n- real_010_TELEMARKETING_ABUSIVO.pdf | Coleção: strategies telemarketing openai",
+      "sources": [
+        {
+          "arquivo": "real_010_TELEMARKETING_ABUSIVO.pdf",
+          "chunk_id": "strategies telemarketing openai_chunk_1792290361600",
+          "chunk_index": 44,
+          "collection": "strategies telemarketing openai",
+          "ref": 1
+        },
+        {
+          "arquivo": "real_010_TELEMARKETING_ABUSIVO.pdf",
+          "chunk_id": "strategies telemarketing openai_chunk_1792290361598",
+          "chunk_index": 42,
+          "collection": "strategies telemarketing openai",
+          "ref": 2
+        },
+        {
+          "arquivo": "real_010_TELEMARKETING_ABUSIVO.pdf",
+          "chunk_id": "strategies telemarketing openai_chunk_1792290361559",
+          "chunk_index": 3,
+          "collection": "strategies telemarketing openai",
+          "ref": 3
+        },
+        {
+          "arquivo": "real_010_TELEMARKETING_ABUSIVO.pdf",
+          "chunk_id": "strategies telemarketing openai_chunk_1792290361606",
+          "chunk_index": 50,
+          "collection": "strategies telemarketing openai",
+          "ref": 4
+        },
+        {
+          "arquivo": "real_010_TELEMARKETING_ABUSIVO.pdf",
+          "chunk_id": "strategies telemarketing openai_chunk_1792290361558",
+          "chunk_index": 2,
+          "collection": "strategies telemarketing openai",
+          "ref": 5
+        },
+        {
+          "arquivo": "real_010_TELEMARKETING_ABUSIVO.pdf",
+          "chunk_id": "strategies telemarketing openai_chunk_1792290361597",
+          "chunk_index": 41,
+          "collection": "strategies telemarketing openai",
+          "ref": 6
+        }
+      ]
+    },
+    {
+      "demo_id": "demo4_seguimento",
+      "session_key": "demo3_4",
+      "session_id": "261e7f04-30ef-4d0a-8c38-92ef363d7d22",
+      "question": "Quais medidas ou sanções os artigos citam para combater esse tipo de prática?",
+      "openai_response": "As medidas e sanções para combater práticas abusivas de telemarketing incluem sanções administrativas e responsabilização civil das empresas que abusam desse tipo de prática. O consumidor pode recorrer a sanções previstas no artigo 56 do Código de Defesa do Consumidor (CDC), que podem ser aplicadas após a instauração de um procedimento administrativo. Essas sanções são graduadas de acordo com a gravidade dos atos que motivaram a reclamação [1].\n\nAlém disso, existem iniciativas em nível estadual que visam coibir o telemarketing abusivo, como programas de bloqueio de chamadas indesejadas. O Ato no 10.413/2021 da ANATEL é um exemplo de norma que busca regulamentar e mitigar o incômodo causado por ligações de telemarketing, estabelecendo diretrizes para a identificação dessas chamadas [3][5]. \n\n**Fontes**\n- real_010_TELEMARKETING_ABUSIVO.pdf | Coleção: strategies telemarketing openai",
+      "sources": [
+        {
+          "arquivo": "real_010_TELEMARKETING_ABUSIVO.pdf",
+          "chunk_id": "strategies telemarketing openai_chunk_1792290361601",
+          "chunk_index": 45,
+          "collection": "strategies telemarketing openai",
+          "ref": 1
+        },
+        {
+          "arquivo": "real_010_TELEMARKETING_ABUSIVO.pdf",
+          "chunk_id": "strategies telemarketing openai_chunk_1792290361580",
+          "chunk_index": 24,
+          "collection": "strategies telemarketing openai",
+          "ref": 3
+        },
+        {
+          "arquivo": "real_010_TELEMARKETING_ABUSIVO.pdf",
+          "chunk_id": "strategies telemarketing openai_chunk_1792290361556",
+          "chunk_index": 0,
+          "collection": "strategies telemarketing openai",
+          "ref": 5
+        }
+      ]
+    },
+    {
+      "demo_id": "demo5_popular",
+      "session_key": "demo5",
+      "session_id": "0929cd6b-a690-4746-980b-bca9345a75a9",
+      "question": "Por que ligações automáticas insistentes oferecendo cartão ou promoções incomodam tanto quem atende o telefone?",
+      "openai_response": "As ligações automáticas insistentes que oferecem cartões ou promoções incomodam os atendentes e os consumidores por várias razões. Primeiramente, a repetição de ações entre teleoperadores e clientes, especialmente quando os clientes rejeitam as ofertas, pode criar um ambiente de pressão e frustração. Os teleoperadores frequentemente insistem nas ofertas, mesmo após a recusa do cliente, o que pode levar a um desgaste emocional e físico, conforme relatado por alguns operadores que se sentem cansados e sobrecarregados devido à alta frequência de ligações [1][5].\n\nAlém disso, a invasão de privacidade é um fator significativo que contribui para o incômodo. A pesquisa indica que muitos consumidores recebem ligações de telemarketing com frequência, o que é percebido como uma violação de sua privacidade. Essa sensação de invasão é reforçada pela insistência das chamadas, que muitas vezes ocorrem várias vezes por semana, gerando um sentimento de desconforto e irritação [3][6]. Portanto, a combinação de pressão sobre os teleoperadores e a percepção de invasão de privacidade pelos consumidores resulta em um ambiente de trabalho e de atendimento que é, em muitos casos, desgastante e desagradável.\n\n**Fontes**\n- real_011_As_intera_es_no_telemarketing_ativo_de_cart_es_de_cr_dito_da_ofer.pdf | coleção: strategies telemarketing openai\n- real_010_TELEMARKETING_ABUSIVO.pdf | coleção: strategies telemarketing openai\n- real_071_PRIVACIDADE_NO_MARKETING.pdf | coleção: strategies telemarketing openai\n- real_072_Gest_o_das_Emo_es_em_Centrais_de_Atendimento_Telef_nico.pdf | coleção: strategies telemarketing openai\n- real_021_Games_em_a_o_promo_o_de_sa_de_mental_para_trabalhadoras_de_telema.pdf | coleção: strategies telemarketing openai",
+      "sources": [
+        {
+          "arquivo": "real_011_As_intera_es_no_telemarketing_ativo_de_cart_es_de_cr_dito_da_ofer.pdf",
+          "chunk_id": "strategies telemarketing openai_chunk_1792338640255",
+          "chunk_index": 76,
+          "collection": "strategies telemarketing openai",
+          "ref": 1
+        },
+        {
+          "arquivo": "real_071_PRIVACIDADE_NO_MARKETING.pdf",
+          "chunk_id": "strategies telemarketing openai_chunk_1792332852603",
+          "chunk_index": 36,
+          "collection": "strategies telemarketing openai",
+          "ref": 3
+        },
+        {
+          "arquivo": "real_072_Gest_o_das_Emo_es_em_Centrais_de_Atendimento_Telef_nico.pdf",
+          "chunk_id": "strategies telemarketing openai_chunk_1792332732108",
+          "chunk_index": 46,
+          "collection": "strategies telemarketing openai",
+          "ref": 5
+        },
+        {
+          "arquivo": "real_021_Games_em_a_o_promo_o_de_sa_de_mental_para_trabalhadoras_de_telema.pdf",
+          "chunk_id": "strategies telemarketing openai_chunk_1792337662535",
+          "chunk_index": 9,
+          "collection": "strategies telemarketing openai",
+          "ref": 6
+        }
+      ]
+    },
+    {
+      "demo_id": "demo6_fora_dominio",
+      "session_key": "demo6",
+      "session_id": "1942602d-5d14-4449-b461-fab183b646b3",
+      "question": "Qual a temperatura do magma ao sair de um vulcão?",
+      "openai_response": "Não encontrei a informação nas coleções consultadas.",
+      "sources": []
+    }
+  ]
+}
